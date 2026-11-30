@@ -121,6 +121,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.01em}
 .top-right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:600;color:var(--pine);box-shadow:var(--shadow)}
 .pill b{color:var(--ink)}
+a.pill.pend-link{text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+a.pill.pend-link:hover{border-color:var(--pine)}
 #reUpload{background:var(--pine);color:var(--lime);border:none;border-radius:999px;padding:8px 15px;font-size:12px;font-weight:700}
 #uploadWaitMsg{display:none;margin-top:22px;padding:16px 18px;border-radius:12px;background:rgba(255,255,255,.06);color:var(--lime-soft);font-size:13px;line-height:1.6}
 
@@ -2010,6 +2012,7 @@ tr.pj-in-gap td:first-child{box-shadow:inset 3px 0 0 #E23636;}
       </div>
       <div class="top-right">
         <span class="pill">📅 <b id="todayLbl"></b></span>
+        <a class="pill pend-link" href="https://b2b-pendency-dashboard-nu.vercel.app/" target="_blank" rel="noopener" title="Open the B2B Pendency Overview dashboard">📊 <b>B2B Pendency</b> ↗</a>
         <span class="pill">Showing <b id="rowCountLbl">0</b> of <b id="rowTotalLbl">0</b> AWBs</span>
         <span class="pill" id="refreshPill" title="When the admin last published this data">🕒 Data refresh: <b id="dataRefreshLbl">—</b></span>
         <button id="reUpload">⬆ New file</button>
@@ -9932,6 +9935,7 @@ const AUTH_USERS={
   'gaurav.khati@shadowfax.in':   {pass:'gaurav@14966',  name:'Gaurav Khati',    isAdmin:false,  lhRecovery:false, remarks:true, wa:'918445430413'},
   'paswan.hiteshkumar@shadowfax.in':   {pass:'paswan@16336',  name:'Paswan Hitesh Kumar',    isAdmin:false,  lhRecovery:false, remarks:true, wa:'917600855615'},
   'karan.solanki@shadowfax.in':   {pass:'karan@6199',  name:'Karan Solanki',    isAdmin:false,  lhRecovery:false, remarks:true, wa:'917340093387'},
+  'pooja.poojary@shadowfax.in':   {pass:'Pooja@123',  name:'Pooja Poojary',    isAdmin:false,  lhRecovery:false, remarks:true},
   'shyamkumar.raj@shadowfax.in':   {pass:'shyam@15086',  name:'Shyam Kumar Raj',    isAdmin:false,  lhRecovery:false, remarks:true, wa:'919534174275'},
   'udayraj.chaure@shadowfax.in':{pass:'Uday@123',  name:'Udayraj Chaure',    isAdmin:false,  lhRecovery:false, remarks:true},
   'debasish.das@shadowfax.in':{pass:'debasish@123',  name:'Debasish Das',    isAdmin:false,  lhRecovery:false, remarks:true},
