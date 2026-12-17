@@ -1822,6 +1822,102 @@ tr.pj-in-gap td:first-child{box-shadow:inset 3px 0 0 #E23636;}
 .mv-pivot tbody td.bbd-zone-cell{background:#FFFFFF!important;color:#1E293B!important;font-weight:800;text-align:center;vertical-align:middle;border-right:1px solid #E2E8F0;min-width:64px;}
 .mv-pivot tbody tr.bbd-zfirst td{border-top:1px solid #D5DAEA;}
 .bbd-vh-head{margin:22px 0 0;font-size:14px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;}
+/* ===== TERTIARY & ZONAL (v176) ===== */
+#page-tz .tz-tabs{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;align-items:center}
+#page-tz .tz-tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer}
+#page-tz .tz-tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#page-tz .tz-fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
+#page-tz .tz-fbar label{font-size:11px;font-weight:700;color:var(--mut)}
+#page-tz select,#page-tz .tz-in,.tz-ov select,.tz-ov .tz-in{border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;background:#fff;color:var(--text)}
+#page-tz .tz-in,.tz-ov .tz-in{min-width:220px}
+.tz-kgrid{display:grid;grid-template-columns:130px repeat(6,1fr);gap:10px;margin-top:14px;align-items:stretch}
+.tz-krow-lab{display:flex;flex-direction:column;justify-content:center;padding:10px 12px;border-radius:12px;font-weight:800;font-size:13px;color:var(--ink);background:var(--kb);border:1px solid var(--line)}
+.tz-krow-lab small{font-weight:600;color:var(--mut);font-size:11px;margin-top:3px}
+.tz-kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,box-shadow .12s;border-top:3px solid var(--kc)}
+.tz-kpi:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(15,23,42,.12)}
+.tz-kpi .l{font-size:10.5px;font-weight:700;color:var(--mut);letter-spacing:.03em;text-transform:uppercase}
+.tz-kpi .v{font-size:19px;font-weight:800;color:var(--ink);margin-top:5px;letter-spacing:-.02em}
+.tz-kpi .s{font-size:10.5px;color:var(--mut);margin-top:3px}
+.tz-card{margin-top:14px;padding:14px 16px}
+.tz-grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.tz-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px;margin-top:10px;max-height:520px}
+table.tz-tbl{border-collapse:collapse;width:100%;font-size:12px}
+.tz-tbl th{position:sticky;top:0;z-index:1;background:#F1F3FB;color:var(--pine);font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;padding:9px 10px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+.tz-tbl th.num,.tz-tbl td.num{text-align:right}
+.tz-tbl td{padding:7px 10px;border-bottom:1px solid #F0F1F5;white-space:nowrap;color:var(--text)}
+.tz-tbl tr:hover td{background:#FAFAFE}
+.tz-tbl td.q{cursor:pointer;color:var(--ink);font-weight:600}
+.tz-tbl td.q:hover{background:#EEF0FF!important;color:var(--pine);text-decoration:underline}
+.tz-tbl tr.tz-tot td{font-weight:800;background:#F8FAFC;border-top:2px solid var(--line)}
+.tz-tbl tr.tz-grp td{font-weight:800;background:var(--kb,#F8FAFC);color:var(--ink)}
+.tz-tbl td.z0{color:#CBD5E1}
+.tz-sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tz-vbar{display:inline-block;height:6px;border-radius:3px;background:var(--kc,#6366F1);opacity:.55;margin-left:8px;vertical-align:middle}
+.tz-chartbox{position:relative;height:300px;margin-top:8px}
+.tz-legend{display:flex;gap:14px;font-size:11.5px;color:var(--mut);margin-top:6px;flex-wrap:wrap}
+.tz-legend span{display:flex;align-items:center;gap:6px}
+.tz-chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;background:var(--kb);color:var(--kc)}
+.tz-note{font-size:11px;color:var(--mut);margin-top:8px;line-height:1.5}
+/* trips */
+.tz-trip-layout{display:grid;grid-template-columns:360px 1fr;gap:14px;margin-top:14px}
+.tz-triplist{max-height:780px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.tz-trip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.12s}
+.tz-trip:hover{border-color:#C7CBEA}
+.tz-trip.on{border-color:var(--ink);box-shadow:0 0 0 2px rgba(30,41,59,.12)}
+.tz-trip .t1{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--ink)}
+.tz-trip .t1 .d{margin-left:auto;font-weight:600;font-size:11px;color:var(--mut)}
+.tz-trip .t2{font-size:11px;color:var(--mut);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tz-trip .t3{display:flex;gap:12px;font-size:11.5px;margin-top:6px;color:var(--text)}
+.tz-trip .t3 b{color:var(--ink)}
+.tz-trip .bar{height:4px;background:#EEF0F6;border-radius:2px;margin-top:7px;position:relative;overflow:hidden}
+.tz-trip .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--kc);border-radius:2px}
+.tz-map-card{padding:0;overflow:hidden}
+.tz-map-head{display:flex;align-items:center;gap:10px;padding:14px 18px;flex-wrap:wrap}
+.tz-map-head h3{margin:0;font-size:20px;color:var(--ink);letter-spacing:-.01em}
+.tz-map-head .st{background:#DCFCE7;color:#166534;border-radius:8px;padding:3px 9px;font-size:11px;font-weight:700}
+.tz-map-head .st.late{background:#FEE2E2;color:#991B1B}
+.tz-map-kpis{display:flex;gap:22px;padding:0 18px 10px;flex-wrap:wrap}
+.tz-map-kpis div{cursor:pointer}
+.tz-map-kpis .l{font-size:10.5px;color:var(--mut);font-weight:700;text-transform:uppercase}
+.tz-map-kpis .v{font-size:17px;font-weight:800;color:var(--ink)}
+.tz-map-kpis div:hover .v{color:var(--pine)}
+.tz-map-svg{display:block;background:#F6F7FA;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow-x:auto}
+.tz-map-svg svg{display:block}
+.tz-map-svg .stop{cursor:pointer}
+.tz-map-svg .stop:hover circle.o{stroke-width:4}
+.tz-tl{display:flex;align-items:center;gap:0;padding:12px 18px;overflow-x:auto}
+.tz-tl .dt{flex:none;display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--mut);min-width:64px}
+.tz-tl .dt i{width:11px;height:11px;border-radius:50%;background:#D9F99D;border:2px solid #65A30D;margin-bottom:4px}
+.tz-tl .dt.e i{background:#2563EB;border-color:#1E40AF}
+.tz-tl .ln{flex:1;min-width:20px;height:2px;background:repeating-linear-gradient(90deg,#94A3B8 0 3px,transparent 3px 7px);margin-bottom:16px}
+.tz-empty{padding:40px;text-align:center;color:var(--mut);font-size:13px}
+/* pop-up */
+.tz-ov{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+.tz-ov.open{display:flex}
+.tz-dlg{background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.25);width:min(1400px,100%);max-height:90vh;display:flex;flex-direction:column}
+.tz-dlg-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tz-dlg-head h4{margin:0;font-size:15px;color:var(--ink)}
+.tz-dlg-head .sp{flex:1}
+.tz-dlg-x{border:none;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--mut);padding:0 4px}
+.tz-dlg-k{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:12px 18px}
+.tz-dlg-k>div{background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tz-dlg-k .l{font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase}
+.tz-dlg-k .v{font-size:16px;font-weight:800;color:var(--ink);margin-top:2px}
+.tz-dlg-bar{display:flex;gap:8px;align-items:center;padding:0 18px 10px;flex-wrap:wrap}
+.tz-dlg-body{overflow:auto;border-top:1px solid var(--line)}
+.tz-dlg-body table.tz-tbl{font-size:11.5px}
+.tz-dlg-foot{display:flex;gap:10px;align-items:center;padding:8px 18px;font-size:11.5px;color:var(--mut)}
+.tz-dlg-foot button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;cursor:pointer}
+.tz-seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.tz-seg button{border:none;background:#fff;padding:6px 12px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer}
+.tz-seg button.on{background:var(--ink);color:#fff}
+.tz-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--pine);cursor:pointer}
+.tz-btn:hover{background:#EEF0FF}
+.tz-flag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:700}
+.tz-flag.f{background:#E2F4E8;color:#1F7A4D}.tz-flag.r{background:#FCEFD9;color:#A66B12}
+.tz-flag.v{background:#E0E7FF;color:#3730A3}.tz-flag.n{background:#F1F5F9;color:#64748B}
+.tz-flag.m{background:#FBE3E3;color:#B23B3B}.tz-flag.h{background:#FEF3C7;color:#92400E}
+@media(max-width:1200px){.tz-kgrid{grid-template-columns:repeat(3,1fr)}.tz-krow-lab{grid-column:1/-1}.tz-grid2,.tz-trip-layout{grid-template-columns:1fr}.tz-dlg-k{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -1983,6 +2079,7 @@ tr.pj-in-gap td:first-child{box-shadow:inset 3px 0 0 #E23636;}
       <button data-page="rootcause"><span class="ic">🧭</span>Root Cause & What-If</button>
       <button data-page="laneview"><span class="ic">🛣️</span>Lane View</button>
       <button data-page="bbd"><span class="ic">🏆</span>BBD Sale</button>
+      <button data-page="tz"><span class="ic">🚛</span>Tertiary &amp; Zonal</button>
       <button data-page="manifest"><span class="ic">📋</span>Bag wise View</button>
       <button data-page="projection"><span class="ic">🎯</span>Current Loss vs Target</button>
       <button data-page="investigate"><span class="ic">🔍</span>Raw Data</Data></button>
@@ -2261,6 +2358,119 @@ tr.pj-in-gap td:first-child{box-shadow:inset 3px 0 0 #E23636;}
       </div>
     </section>
 
+
+    <!-- ============ PAGE: TERTIARY & ZONAL (v176) ============ -->
+    <section class="page" id="page-tz">
+      <div class="card mv-filterbar" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px">
+        <div class="tz-tabs">
+          <button class="tz-tab on" data-tzv="pend">📦 Pendency by ageing</button>
+          <button class="tz-tab" data-tzv="trips">🚚 Trips &amp; route map</button>
+        </div>
+        <div class="tz-fbar">
+          <label>Zone</label><select id="tzZone"><option value="">All zones</option></select>
+          <label>Flow</label><select id="tzFlow"><option value="">Forward + Reverse</option><option>Forward</option><option>Reverse</option></select>
+          <label>Ageing</label><select id="tzAge"><option value="">All ageing</option></select>
+        </div>
+      </div>
+
+      <!-- ===== view 1: pendency ===== -->
+      <div id="tzViewPend">
+        <div class="tz-kgrid" id="tzKpis"></div>
+
+        <div class="card tz-card">
+          <div class="card-head">
+            <div><h3>Tertiary LM vs Zonal · Summary</h3>
+              <span class="sub">Product value, bags (distinct manifests) and AWBs pending in transit. Click any number for the shipments or bags behind it.</span></div>
+            <div class="card-tools"><button class="tz-btn" id="tzSumCsv">CSV</button></div>
+          </div>
+          <div class="tz-wrap" style="max-height:none"><table class="tz-tbl" id="tzSumTbl"></table></div>
+        </div>
+
+        <div class="tz-grid2">
+          <div class="card tz-card">
+            <div class="card-head">
+              <div><h3>Value by ageing group (AG)</h3>
+                <span class="sub">Sum of Product_value by in-transit ageing bucket</span></div>
+              <div class="card-tools"><div class="tz-seg" id="tzAgMetric"><button data-m="val" class="on">₹ Value</button><button data-m="bags">Bags</button><button data-m="awb">AWBs</button></div></div>
+            </div>
+            <div class="tz-legend" id="tzAgLegend"></div>
+            <div class="tz-chartbox"><canvas id="tzAgChart"></canvas></div>
+            <div class="tz-note">Hover a bar for the exact number; click it to open the shipments behind it.</div>
+          </div>
+          <div class="card tz-card">
+            <div class="card-head">
+              <div><h3>Where it is stuck</h3>
+                <span class="sub" id="tzStuckSub">Value by current location × AG</span></div>
+              <div class="card-tools">
+                <div class="tz-seg" id="tzStuckType"><button data-t="" class="on">Both</button><button data-t="tertiarylmlm">Tertiary LM</button><button data-t="zonal">Zonal</button></div>
+                <button class="tz-btn" id="tzStuckCsv">CSV</button>
+              </div>
+            </div>
+            <div class="tz-wrap" style="max-height:360px"><table class="tz-tbl" id="tzStuckTbl"></table></div>
+          </div>
+        </div>
+
+        <div class="card tz-card">
+          <div class="card-head">
+            <div><h3>Ageing group detail · value, flow, HOV, volumetric, misrouted</h3>
+              <span class="sub">One block per type, one row per AG. Counts are AWBs unless the column says bags.</span></div>
+            <div class="card-tools"><button class="tz-btn" id="tzAgCsv">CSV</button></div>
+          </div>
+          <div class="tz-wrap" style="max-height:none"><table class="tz-tbl" id="tzAgTbl"></table></div>
+          <div class="tz-note" id="tzDefs"></div>
+        </div>
+      </div>
+
+      <!-- ===== view 2: trips ===== -->
+      <div id="tzViewTrips" style="display:none">
+        <div class="card tz-card">
+          <div class="card-head">
+            <div><h3>Trips created per day · Tertiary LM vs Zonal</h3>
+              <span class="sub">A trip is one trip_code with pending shipments; its day is the earliest IT Date on it. Click a day to list its trips below.</span></div>
+            <div class="card-tools"><button class="tz-btn" id="tzDayCsv">CSV</button></div>
+          </div>
+          <div class="tz-legend" id="tzDayLegend"></div>
+          <div class="tz-chartbox" style="height:240px"><canvas id="tzDayChart"></canvas></div>
+          <div class="tz-wrap" style="max-height:330px"><table class="tz-tbl" id="tzDayTbl"></table></div>
+        </div>
+
+        <div class="tz-trip-layout">
+          <div class="card tz-card" style="margin-top:0">
+            <div class="card-head" style="flex-wrap:wrap">
+              <div><h3>Trips <span class="pill" id="tzTripCount" style="padding:2px 9px;font-size:11px">0</span></h3>
+                <span class="sub" id="tzTripSub">Largest value first</span></div>
+            </div>
+            <div style="display:flex;gap:6px;margin:10px 0 8px;flex-wrap:wrap">
+              <div class="tz-seg" id="tzTripType"><button data-t="" class="on">Both</button><button data-t="tertiarylmlm">Tertiary</button><button data-t="zonal">Zonal</button></div>
+              <select id="tzTripDay"><option value="">All days</option></select>
+              <input class="tz-in" id="tzTripQ" placeholder="Search trip, vehicle, vendor, city…" style="min-width:0;flex:1 1 100%">
+            </div>
+            <div class="tz-triplist" id="tzTripList"></div>
+            <button class="tz-btn" id="tzTripMore" style="margin-top:8px;display:none">Show more</button>
+          </div>
+          <div class="card tz-map-card" id="tzMapCard"><div class="tz-empty">Pick a trip on the left to see its route.</div></div>
+        </div>
+      </div>
+    </section>
+    <!-- Tertiary & Zonal drill pop-up (v176) -->
+    <div class="tz-ov" id="tzOv">
+      <div class="tz-dlg" role="dialog" aria-modal="true" aria-labelledby="tzDlgTitle">
+        <div class="tz-dlg-head">
+          <h4 id="tzDlgTitle">Shipments</h4><span class="sub" id="tzDlgSub" style="font-size:12px;color:var(--mut)"></span>
+          <span class="sp"></span>
+          <button class="tz-dlg-x" id="tzDlgX" title="Close (Esc)">×</button>
+        </div>
+        <div class="tz-dlg-k" id="tzDlgK"></div>
+        <div class="tz-dlg-bar">
+          <div class="tz-seg" id="tzDlgLvl"><button data-l="awb" class="on">Shipment level</button><button data-l="bag">Bag level</button><button data-l="lane">Lane level</button></div>
+          <input class="tz-in" id="tzDlgQ" placeholder="Search AWB, bag, lane, city, location…" style="flex:1">
+          <button class="tz-btn" id="tzDlgCsv">CSV</button>
+        </div>
+        <div class="tz-dlg-body"><table class="tz-tbl"><thead><tr id="tzDlgHead"></tr></thead><tbody id="tzDlgBody"></tbody></table></div>
+        <div class="tz-dlg-foot"><span id="tzDlgCnt"></span><span class="sp" style="flex:1"></span>
+          <button id="tzDlgPrev">← Prev</button><span id="tzDlgPg"></span><button id="tzDlgNext">Next →</button></div>
+      </div>
+    </div>
 
     <!-- ============ PAGE: MANIFEST VS SHIPMENTS ============ -->
     <section class="page" id="page-manifest">
@@ -3502,6 +3712,8 @@ function normalize(r){
     HHOV:s(r.HHOV)||'',
     misroute_location:s(r.misroute_location)||'',
     error_scan_flag:s(r.error_scan_flag)||'',
+    /* v176: where the bag / shipment is now; header spelling varies */
+    current_location:s(r.current_location||r['Current Location']||r['Current_location']||r['current location']||r.Current_Location||r.CurrentLocation||''),
     intransit_ageing_bucket:s(r['intransit_ageing_bucket'])||s(r.intransit_ageing_bucket)||''};
 }
 
@@ -4102,6 +4314,7 @@ function updateAll(){
   renderTable(true);
   renderLaneView();
   renderBBD();
+  if(typeof renderTZ==='function')renderTZ();
   renderVehicles();
   renderManifestView();
   renderHOV();
@@ -4125,6 +4338,7 @@ const LV_DETAIL_COLS=[
   {k:'Manifest_code', label:'Manifest', type:'text', cls:'mono'},
   {k:'trip_code',   label:'Trip Code', type:'text', cls:'mono'},
   {k:'seal_number', label:'Seal No',   type:'text', cls:'mono'},
+  {k:'current_location', label:'Current Location', type:'text'},
 ];
 let lvColF={};                              // column filters: text {q} | num {min,max} | cat Set
 let lvSort={k:'Product_value',dir:-1};
@@ -4352,7 +4566,7 @@ function lvDetailExport(){
   if(lvDetailRows.length>cap)alert('Export capped at '+fmtN(cap)+' rows. Tighten the column filters to narrow the set.');
   return lvDetailRows.slice(0,cap).map(r=>({AWB:r.Awb_number,Lane_Code:r['Lane Code'],Lane_Type:r['Lane Type'],Flow:r.flag,
     Ageing_days:r.intransit_ageing,Bucket:r.bucket,Product_value:r.Product_value,Manifest:r.Manifest_code,
-    Trip_code:r.trip_code,Seal_number:r.seal_number}));
+    Trip_code:r.trip_code,Seal_number:r.seal_number,Current_location:r.current_location||''}));
 }
 </script>
 <script>
@@ -4372,6 +4586,7 @@ const MV_DETAIL_COLS=[
   {k:'Manifest_origin',      label:'Manifest Origin',      type:'text'},
   {k:'Manifest_Destination', label:'Manifest Destination', type:'text'},
   {k:'Manifest_status',      label:'Status',      type:'cat'},
+  {k:'current_location',     label:'Current Location', type:'text'},
   /* day-wise in-transit ageing (replaces the Bag Creation 'Ageing Bkt' column) */
   {k:'Day_ageing',           label:'Ageing Day',  type:'cat'},
   /* days since manifest_in_transit_time (drives Bag Creation Ageing) */
@@ -4524,6 +4739,7 @@ function mvBuildManifestRows(data){
       Manifest_origin:r.Manifest_origin,Manifest_Destination:r.Manifest_Destination,
       MM_origin:r.MM_origin,MM_destination:r.MM_destination,MM_destination_type:r.MM_destination_type,
       Manifest_status:r.Manifest_status,intransit_ageing:r.intransit_ageing,
+      current_location:r.current_location||'',
       ShipmentInManifest:r.ShipmentInManifest,CurrentShipmentInManifest:r.CurrentShipmentInManifest,
       'Ageing bucket':r['Ageing bucket']||'',
       bag_age_days:r.bag_age_days,
@@ -4536,6 +4752,7 @@ function mvBuildManifestRows(data){
     {const dk='day_'+dayBktOf(r.intransit_ageing_bucket,r.intransit_ageing); o[dk]=(o[dk]||0)+1;}
     /* the counts repeat on every row of a bag, but a blank first row must not
        beat a populated later one */
+    if(!o.current_location&&r.current_location)o.current_location=r.current_location;
     if(!o.ShipmentInManifest&&r.ShipmentInManifest)o.ShipmentInManifest=r.ShipmentInManifest;
     if(!o.CurrentShipmentInManifest&&r.CurrentShipmentInManifest)o.CurrentShipmentInManifest=r.CurrentShipmentInManifest;
     /* keep the worst (oldest) ageing seen for this manifest */
@@ -5444,6 +5661,7 @@ function mvDetailExport(){
   return mvDetailRows.slice(0,cap).map(r=>({Manifest:r.Manifest_code,Lane_Code:r['Lane Code'],Lane_Type:r['Lane Type'],
     MM_origin:r.MM_origin,MM_destination:r.MM_destination,Dest_type:r.MM_destination_type,
     Manifest_origin:r.Manifest_origin,Manifest_destination:r.Manifest_Destination,Status:r.Manifest_status,
+    Current_location:r.current_location||'',
     Ageing_day:r.Day_ageing,
     ...Object.fromEntries(['D2','D3','D4','D5','D6','D7-10','D11-15','D16-30','30+'].map(d=>[d,r['day_'+d]||0])),
     Created:r.ShipmentInManifest,Present:r.CurrentShipmentInManifest,
@@ -6125,6 +6343,19 @@ function exportChartAsJPG(chart,name){
    changes above, update its entry here so the two stay in step.
 ============================================================= */
 const DOC_SECTIONS=[
+
+{sec:'Tertiary & Zonal', note:'Page added in v176. Reads FILTERED plus the page\'s own Zone / Flow / Ageing pickers.', items:[
+ {t:'panel', n:'Scope and counts', what:'Pendency for the two lane groups that are slow to clear after day 5-6.',
+  fields:'<code>movement_type</code>, <code>Product_value</code>, <code>Manifest_code</code>, <code>Awb_number</code>, <code>intransit_ageing</code>',
+  logic:'Tertiary LM = movement_type "Tertiary (LM - LM)"   Zonal = movement_type "Zonal"\nValue = SUM(Product_value)   Bags = COUNT DISTINCT(Manifest_code)   AWBs = row count\nAG    = in-transit ageing bucket: 2,3,4,5,6,7,8-10,11-15,16-30,30+\nForward / Reverse = flag   HOV = HOV_flag "HOV"   Volumetric = Volumetric_flag "Volumetric"\nMisrouted = misroute_location filled OR error_scan_flag "yes"',
+  note:'Every number opens a pop-up at shipment, bag or lane level with lane code, MM and manifest origin / destination, current location, value, ageing, flag, zone and misroute.'},
+ {t:'panel', n:'Where it is stuck', what:'Value by location and AG.',
+  fields:'<code>current_location</code> (falls back to <code>MM_destination</code> when the upload has no current_location column)'},
+ {t:'panel', n:'Trips and route map', what:'Trips created per day and each trip drawn as a route.',
+  fields:'<code>trip_code</code>, <code>vehicle_number</code>, <code>IT Date</code>, <code>IT Time</code>, <code>MM_origin</code>, <code>MM_destination</code>',
+  logic:'trip      = one trip_code with pending Tertiary / Zonal shipments (type = the one holding most value)\ntrip day  = earliest IT Date on the trip\norigin    = MM_origin of the first bag put in transit (IT Date + IT Time)\ntouchpoint= each MM_destination, in the order its first bag went in transit\ndestination = the last touchpoint; if it equals the origin it is drawn as the final stop',
+  note:'Only shipments still pending are in the file, so a route shows the stops that still hold pending bags, not every stop the vehicle made.'}
+]},
 
 {sec:'Data foundation', note:'Applies to every page unless stated otherwise.', items:[
  {t:'panel', n:'Source workbook', what:'Everything on this dashboard comes from one uploaded Excel file with three sheets.',
@@ -9014,6 +9245,7 @@ const BBD_DT_PG=50;
 const BBD_DT_COLS=[
   {k:'Manifest_code',label:'Manifest Code',cls:'mono'},
   {k:'Manifest_status',label:'Manifest Status'},
+  {k:'current_location',label:'Current Location'},
   {k:'MM_origin',label:'MM Origin'},
   {k:'MM_destination',label:'MM Destination'},
   {k:'Ageing bucket',label:'Ageing Bucket'},
@@ -9973,7 +10205,7 @@ const AUTH_USERS={
   'arunesh.kumar@shadowfax.in':{pass:'arunesh@123',  name:'Arunesh kumar',    isAdmin:false,  lhRecovery:false, remarks:true},
   'nikhil.kumar4@shadowfax.in':{pass:'nikhil@123',  name:'Nikhil kumar',    isAdmin:false,  lhRecovery:false, remarks:true},
   'mohammad.alam@shadowfax.in':{pass:'Alam@54321',  name:'Mohammad Alam',    isAdmin:false,  lhRecovery:false, remarks:true},
-  'valmiki.rohit@shadowfax.in':   {pass:'SF18584',  name:'Rohit',     isAdmin:false, lhRecovery:false, remarks:true, wa:'8698541508'},
+  'valmiki.rohit@shadowfax.in':   {pass:'SF18584',  name:'Rahul',     isAdmin:false, lhRecovery:false, remarks:true, wa:'8698541508'},
 };
 let CURRENT_USER=null;
 /* When the admin last published the data — read from Supabase meta.json so
@@ -10583,7 +10815,7 @@ async function parseWorkbookBuffer(buf,fileName,extra){
 $('#sampleBtn').onclick=()=>{
   showParse('Generating sample data …');
   setTimeout(()=>{
-    const zones=['South','West','East','North'],moves=['Zonal','National','Intracity','Tertiary'],
+    const zones=['South','West','East','North'],moves=['Zonal','National','Intracity','Tertiary (LM - LM)'],
       flags=['forward','reverse'],vendors=['BlueDart','VRL','Delhivery','TCI','SafeEx','Gati'],
       origins=['BLR','DEL','BOM','CCU','HYD','MAA','PNQ','AMD'],dests=['BLR','DEL','BOM','CCU','HYD','MAA','PNQ','AMD','GHY','COK'],
       ltypes=['Large','Client WH','Standard','Tertiary'],hov=['HOV','Non-HOV'];
@@ -10601,7 +10833,9 @@ $('#sampleBtn').onclick=()=>{
         Manifest_origin:o,Manifest_Destination:dd,Manifest_status:Math.random()>.5?'In Transit':'Pending',
         HHOV:'', misroute_location:Math.random()>.9?dests[(i*5)%dests.length]+' DC':'',
         error_scan_flag:Math.random()>.9?'yes':'no',
-        intransit_ageing_bucket:bucketOf(age)});
+        intransit_ageing_bucket:bucketOf(age),
+        current_location:Math.random()>.5?dd+' DC':o+' DC',
+        'IT Date':String(1+(Math.floor(i/5)%14)).padStart(2,'0')+'-12-2026','IT Time':String(6+(i%5)*3).padStart(2,'0')+':00:00'});
     }
     RAW=rows.map(normalize);FILTERED=RAW;HOV_CUTS={};LHR_RAW=[];LHR_COLS=[];
     boot();hideParse();
@@ -11003,6 +11237,7 @@ const PAGE_META={
   value:{t:'Value-at-Risk',c:'Where the money is stuck — vendors, HOV, ABC, PODs'},
   rootcause:{t:'Root Cause & What-If',c:'Diagnose slow lanes and simulate recovery'},
   laneview:{t:'Lane View',c:'Top lanes, lane-type rollups and AWB-level detail'},
+  tz:{t:'Tertiary & Zonal',c:'Tertiary LM and Zonal pendency · value by ageing, where it is stuck, trips per day and route maps'},
   bbd:{t:'BBD Sale',c:'Top 20 lanes · National, Tertiary, Intracity, Zonal · in-transit ageing 6–30 days'},
   vehicles:{t:'Vehicles',c:'Pending load per vehicle · route touch points · manifest and AWB drill-down'},
   manifest:{t:'Bag wise View',c:'Lane→manifest pivots and shipment-level detail'},
@@ -11069,6 +11304,7 @@ function navTo(page){
   if(page==='livetracker')ltOnPage();
   if(page==='projection')pjOnPage();
   if(page==='summary')renderOverview();
+  if(page==='tz'&&typeof renderTZ==='function')renderTZ(true);
   closeSidebar();
 }
 function openSidebar(){$('#sidebar').classList.add('open');$('#overlay').classList.add('show');}
@@ -12285,6 +12521,507 @@ olApplyRole();
     btn.disabled=false;
   };
 })();
+</script>
+<script>
+/* =============================================================
+   TERTIARY & ZONAL (v176)
+   Pendency for movement_type "Tertiary (LM - LM)" and "Zonal":
+   summary, value by ageing group (AG), where it is stuck,
+   drill pop-up on every number (shipment / bag / lane level),
+   trips created per day and a route map per trip
+   (origin -> MM_destination touchpoints -> destination).
+   Reads FILTERED, so the global filter bar applies.
+============================================================= */
+const TZ_TYPES=[
+  {k:'tertiarylmlm',label:'Tertiary LM',full:'Tertiary (LM - LM)',clr:'#7C3AED',bg:'#F5F3FF'},
+  {k:'zonal',       label:'Zonal',      full:'Zonal',             clr:'#D97706',bg:'#FFFBEB'}
+];
+const TZ_BY=Object.fromEntries(TZ_TYPES.map(t=>[t.k,t]));
+const TZ_AG=BUCKETS;                         /* 2,3,4,5,6,7,8-10,11-15,16-30,30+ */
+const tzType=r=>{const k=hovNorm(r.movement_type);return TZ_BY[k]?k:null;};
+const tzMis=r=>!!(r.misroute_location&&String(r.misroute_location).trim())||/^y(es)?$/i.test(String(r.error_scan_flag||'').trim());
+const tzHov=r=>/^hov$/i.test(String(r.HOV_flag||'').trim());
+const tzVol=r=>/volum/i.test(String(r.Volumetric_flag||''));
+const tzRev=r=>r.flag==='Reverse';
+const tzLoc=r=>r.current_location||'';
+const tzE=v=>rmEsc(v==null||v===''?'—':v);
+let TZ_VIEW='pend', TZ_DIRTY=true, TZ_WIRED=false, TZ_ROWS=[], TZ_Q=[], TZ_CH={},
+    TZ_AGM='val', TZ_STUCKT='', TZ_TRIPT='', TZ_TRIPDAY='', TZ_TRIPQ='', TZ_TRIPLIM=60,
+    TZ_TRIPS=[], TZ_TRIPSEL=null, TZ_EXPORT={};
+
+function tzAcc(){return {val:0,awb:0,bags:new Set(),fwd:0,rev:0,hov:0,vol:0,mis:0,trips:new Set(),veh:new Set(),age:0};}
+function tzAdd(a,r){
+  a.val+=r.Product_value||0;a.awb++;
+  if(r.Manifest_code)a.bags.add(r.Manifest_code);
+  tzRev(r)?a.rev++:a.fwd++;
+  if(tzHov(r))a.hov++; if(tzVol(r))a.vol++; if(tzMis(r))a.mis++;
+  if(r.trip_code)a.trips.add(r.trip_code); if(r.vehicle_number)a.veh.add(r.vehicle_number);
+  if(r.intransit_ageing>a.age)a.age=r.intransit_ageing;
+}
+/* register a drill: returns an attribute string for the clicked element */
+function tzQ(title,sub,pred,lvl){TZ_Q.push({title,sub,pred,lvl});return ` data-tzq="${TZ_Q.length-1}"`;}
+function tzCell(n,txt,title,sub,pred,lvl,extra){
+  if(!n)return `<td class="num z0"${extra||''}>—</td>`;
+  return `<td class="num q"${tzQ(title,sub,pred,lvl)}${extra||''}>${txt}</td>`;
+}
+function tzScope(){
+  const z=$('#tzZone').value, fl=$('#tzFlow').value, ag=$('#tzAge').value;
+  return FILTERED.filter(r=>tzType(r)&&(!z||r.Zone===z)&&(!fl||r.flag===fl)&&(!ag||r.bucket===ag));
+}
+
+function renderTZ(force){
+  const pg=document.getElementById('page-tz');
+  if(!pg)return;
+  if(!force&&!pg.classList.contains('active')){TZ_DIRTY=true;return;}
+  TZ_DIRTY=false;
+  tzWire();
+  tzFillSelects();
+  TZ_ROWS=tzScope();
+  TZ_Q=[];
+  if(TZ_VIEW==='pend'){tzRenderKpis();tzRenderSummary();tzRenderAgChart();tzRenderStuck();tzRenderAgTbl();}
+  else tzRenderTrips();
+}
+function tzFillSelects(){
+  const z=$('#tzZone'); if(z.dataset.n==String(RAW.length))return;
+  const cur=z.value, zs=[...new Set(RAW.filter(tzType).map(r=>r.Zone))].sort();
+  z.innerHTML='<option value="">All zones</option>'+zs.map(v=>`<option${v===cur?' selected':''}>${rmEsc(v)}</option>`).join('');
+  z.dataset.n=String(RAW.length);
+  const a=$('#tzAge'), ca=a.value;
+  a.innerHTML='<option value="">All ageing</option>'+TZ_AG.map(b=>`<option value="${b}"${b===ca?' selected':''}>AG ${b} days</option>`).join('');
+}
+function tzWire(){
+  if(TZ_WIRED)return; TZ_WIRED=true;
+  ['#tzZone','#tzFlow','#tzAge'].forEach(id=>$(id).onchange=()=>{TZ_TRIPLIM=60;renderTZ(true);});
+  $$('#page-tz .tz-tab').forEach(b=>b.onclick=()=>{
+    TZ_VIEW=b.dataset.tzv;
+    $$('#page-tz .tz-tab').forEach(x=>x.classList.toggle('on',x===b));
+    $('#tzViewPend').style.display=TZ_VIEW==='pend'?'':'none';
+    $('#tzViewTrips').style.display=TZ_VIEW==='trips'?'':'none';
+    renderTZ(true);
+  });
+  const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    $$(id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b);});
+  seg('#tzAgMetric',b=>{TZ_AGM=b.dataset.m;tzRenderAgChart();});
+  seg('#tzStuckType',b=>{TZ_STUCKT=b.dataset.t;tzRenderStuck();});
+  seg('#tzTripType',b=>{TZ_TRIPT=b.dataset.t;TZ_TRIPLIM=60;tzRenderTripList();});
+  $('#tzTripDay').onchange=e=>{TZ_TRIPDAY=e.target.value;TZ_TRIPLIM=60;tzRenderTripList();tzMarkDay();};
+  let qt=null;$('#tzTripQ').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{TZ_TRIPQ=e.target.value.trim().toLowerCase();TZ_TRIPLIM=60;tzRenderTripList();},180);};
+  $('#tzTripMore').onclick=()=>{TZ_TRIPLIM+=60;tzRenderTripList();};
+  $('#tzTripList').onclick=e=>{const c=e.target.closest('.tz-trip');if(!c)return;TZ_TRIPSEL=c.dataset.trip;
+    $$('#tzTripList .tz-trip').forEach(x=>x.classList.toggle('on',x===c));tzRenderMap();};
+  $('#tzDayTbl').addEventListener('click',e=>{
+    if(e.target.closest('[data-tzq]'))return;
+    const tr=e.target.closest('tr[data-day]');if(!tr)return;
+    TZ_TRIPDAY=TZ_TRIPDAY===tr.dataset.day?'':tr.dataset.day;$('#tzTripDay').value=TZ_TRIPDAY;TZ_TRIPLIM=60;tzRenderTripList();tzMarkDay();
+  });
+  /* every number with data-tzq opens the pop-up */
+  document.addEventListener('click',e=>{
+    const el=e.target.closest('#page-tz [data-tzq]');if(!el)return;
+    const q=TZ_Q[+el.dataset.tzq];if(q)tzOpen(q);
+  });
+  $('#tzSumCsv').onclick=()=>lvExport(TZ_EXPORT.sum,'csv','tertiary_zonal_summary','summary');
+  $('#tzAgCsv').onclick=()=>lvExport(TZ_EXPORT.ag,'csv','tertiary_zonal_value_by_AG','ag');
+  $('#tzStuckCsv').onclick=()=>lvExport(TZ_EXPORT.stuck,'csv','tertiary_zonal_where_stuck','stuck');
+  $('#tzDayCsv').onclick=()=>lvExport(TZ_EXPORT.day,'csv','tertiary_zonal_trips_per_day','trips');
+  tzWireDlg();
+}
+
+/* ---------- KPIs: one row per type ---------- */
+function tzRenderKpis(){
+  const acc={};TZ_TYPES.forEach(t=>acc[t.k]=tzAcc());
+  TZ_ROWS.forEach(r=>tzAdd(acc[tzType(r)],r));
+  let h='';
+  TZ_TYPES.forEach(t=>{
+    const a=acc[t.k], is=r=>tzType(r)===t.k;
+    const tile=(l,v,s,pred,lvl)=>`<div class="tz-kpi" style="--kc:${t.clr}"${tzQ(t.label+' · '+l,'',pred,lvl)}><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+    h+=`<div class="tz-krow-lab" style="--kb:${t.bg}"><span><span class="tz-sw" style="background:${t.clr}"></span>${t.label}</span><small>${fmtN(a.trips.size)} trips · ${fmtN(a.veh.size)} vehicles</small></div>`+
+      tile('Value',fmtINR(a.val),a.awb?'avg '+fmtINR(a.val/a.awb)+' / AWB':'—',is)+
+      tile('Bags',fmtN(a.bags.size),a.bags.size?fmtN(Math.round(a.awb/a.bags.size*10)/10)+' AWBs / bag':'—',is,'bag')+
+      tile('AWBs',fmtN(a.awb),fmtN(a.fwd)+' fwd · '+fmtN(a.rev)+' rev',is)+
+      tile('Misrouted',fmtN(a.mis),a.awb?(a.mis/a.awb*100).toFixed(1)+'% of AWBs':'—',r=>is(r)&&tzMis(r))+
+      tile('HOV',fmtN(a.hov),fmtINR(TZ_ROWS.reduce((s,r)=>s+(is(r)&&tzHov(r)?r.Product_value:0),0)),r=>is(r)&&tzHov(r))+
+      tile('Volumetric',fmtN(a.vol),a.awb?(a.vol/a.awb*100).toFixed(1)+'% of AWBs':'—',r=>is(r)&&tzVol(r));
+  });
+  $('#tzKpis').innerHTML=h;
+}
+
+/* ---------- summary table ---------- */
+const TZ_SUM_COLS=[
+  {k:'val',l:'Product value',f:a=>a.val,fmt:fmtINR},
+  {k:'bags',l:'Bags',f:a=>a.bags.size,lvl:'bag'},
+  {k:'awb',l:'AWBs',f:a=>a.awb},
+  {k:'fwd',l:'Forward',f:a=>a.fwd,p:tzRev,neg:1},
+  {k:'rev',l:'Reverse',f:a=>a.rev,p:tzRev},
+  {k:'hov',l:'HOV',f:a=>a.hov,p:tzHov},
+  {k:'vol',l:'Volumetric',f:a=>a.vol,p:tzVol},
+  {k:'mis',l:'Misrouted',f:a=>a.mis,p:tzMis},
+  {k:'trips',l:'Trips',f:a=>a.trips.size,lvl:'trip'},
+  {k:'veh',l:'Vehicles',f:a=>a.veh.size,lvl:'trip'},
+  {k:'age',l:'Max ageing (d)',f:a=>a.age,noq:1}
+];
+function tzRenderSummary(){
+  const acc={},tot=tzAcc();TZ_TYPES.forEach(t=>acc[t.k]=tzAcc());
+  TZ_ROWS.forEach(r=>{tzAdd(acc[tzType(r)],r);tzAdd(tot,r);});
+  const rowH=(lab,a,base,cls,sw)=>`<tr class="${cls||''}"><td>${sw?`<span class="tz-sw" style="background:${sw}"></span>`:''}<b>${lab}</b></td>`+
+    TZ_SUM_COLS.map(c=>{const n=c.f(a), txt=c.fmt?c.fmt(n):fmtN(n);
+      if(c.noq)return `<td class="num">${n?fmtN(n):'—'}</td>`;
+      const pred=c.p?(c.neg?r=>base(r)&&!c.p(r):r=>base(r)&&c.p(r)):base;
+      return tzCell(n,txt,lab+' · '+c.l,'',pred,c.lvl==='trip'?'bag':c.lvl);}).join('')+'</tr>';
+  $('#tzSumTbl').innerHTML='<thead><tr><th>Product</th>'+TZ_SUM_COLS.map(c=>`<th class="num">${c.l}</th>`).join('')+'</tr></thead><tbody>'+
+    TZ_TYPES.map(t=>rowH(t.label,acc[t.k],r=>tzType(r)===t.k,'',t.clr)).join('')+
+    rowH('Total',tot,()=>true,'tz-tot')+'</tbody>';
+  TZ_EXPORT.sum=TZ_TYPES.map(t=>[t.label,acc[t.k]]).concat([['Total',tot]]).map(([l,a])=>
+    Object.assign({Product:l},Object.fromEntries(TZ_SUM_COLS.map(c=>[c.l,c.k==='val'?Math.round(a.val):c.f(a)]))));
+}
+
+/* ---------- value by AG chart ---------- */
+function tzAgAgg(){
+  const m={};TZ_TYPES.forEach(t=>{m[t.k]={};TZ_AG.forEach(b=>m[t.k][b]=tzAcc());});
+  TZ_ROWS.forEach(r=>{const o=m[tzType(r)][r.bucket];if(o)tzAdd(o,r);});
+  return m;
+}
+function tzRenderAgChart(){
+  const m=tzAgAgg(), f=TZ_AGM==='val'?a=>a.val:TZ_AGM==='bags'?a=>a.bags.size:a=>a.awb;
+  $('#tzAgLegend').innerHTML=TZ_TYPES.map(t=>`<span><span class="tz-sw" style="background:${t.clr}"></span>${t.label}</span>`).join('');
+  const data={labels:TZ_AG.map(b=>'AG '+b),datasets:TZ_TYPES.map(t=>({label:t.label,data:TZ_AG.map(b=>f(m[t.k][b])),
+    backgroundColor:t.clr,borderRadius:4,borderSkipped:'bottom',maxBarThickness:22,_k:t.k}))};
+  const fmtV=v=>TZ_AGM==='val'?fmtINR(v):fmtN(v);
+  if(TZ_CH.ag)TZ_CH.ag.destroy();
+  TZ_CH.ag=new Chart($('#tzAgChart'),{type:'bar',data,options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmtV(c.raw)}}},
+    scales:{x:{grid:{display:false},ticks:{font:{size:10.5}}},
+      y:{beginAtZero:true,grid:{color:'#EEF0F6'},border:{display:false},ticks:{font:{size:10},callback:v=>TZ_AGM==='val'?fmtINR(v):fmtN(v)}}},
+    onHover:(e,el)=>{e.native.target.style.cursor=el.length?'pointer':'default';},
+    onClick:(e,el)=>{if(!el.length)return;const ds=data.datasets[el[0].datasetIndex],b=TZ_AG[el[0].index],t=TZ_BY[ds._k];
+      tzOpen({title:t.label+' · AG '+b+' days',sub:'',pred:r=>tzType(r)===t.k&&r.bucket===b});}}});
+}
+
+/* ---------- where it is stuck ---------- */
+function tzRenderStuck(){
+  const hasLoc=TZ_ROWS.some(r=>r.current_location);
+  const locOf=hasLoc?tzLoc:r=>r.MM_destination;
+  const locLbl=hasLoc?'Current location':'MM destination';
+  $('#tzStuckSub').innerHTML=hasLoc?'Value by <b>current location</b> × AG · top 30 locations by value'
+    :'Value by <b>MM destination</b> × AG · top 30 · <span style="color:#B45309">the upload has no current_location column yet, so MM destination stands in</span>';
+  const m=new Map();
+  TZ_ROWS.forEach(r=>{if(TZ_STUCKT&&tzType(r)!==TZ_STUCKT)return;const k=locOf(r)||'Unknown';
+    let o=m.get(k);if(!o){o={k,t:tzAcc(),b:{}};TZ_AG.forEach(x=>o.b[x]=0);m.set(k,o);}
+    tzAdd(o.t,r);if(r.bucket in o.b)o.b[r.bucket]+=r.Product_value||0;});
+  const rows=[...m.values()].sort((a,b)=>b.t.val-a.t.val), top=rows.slice(0,30);
+  const tl=TZ_STUCKT?TZ_BY[TZ_STUCKT].label:'Tertiary LM + Zonal';
+  const inT=r=>!TZ_STUCKT||tzType(r)===TZ_STUCKT;
+  const max=Math.max(1,...top.flatMap(o=>TZ_AG.map(b=>o.b[b])));
+  $('#tzStuckTbl').innerHTML=`<thead><tr><th>${locLbl}</th><th class="num">Value</th><th class="num">Bags</th><th class="num">AWBs</th>`+
+    TZ_AG.map(b=>`<th class="num">AG ${b}</th>`).join('')+'</tr></thead><tbody>'+
+    top.map(o=>{const at=r=>inT(r)&&(locOf(r)||'Unknown')===o.k;
+      return `<tr><td><b>${tzE(o.k)}</b></td>`+
+      tzCell(o.t.val,fmtINR(o.t.val),tl+' stuck at '+o.k,'',at)+
+      tzCell(o.t.bags.size,fmtN(o.t.bags.size),tl+' bags at '+o.k,'',at,'bag')+
+      tzCell(o.t.awb,fmtN(o.t.awb),tl+' AWBs at '+o.k,'',at)+
+      TZ_AG.map(b=>{const v=o.b[b];return tzCell(v,fmtINR(v),tl+' at '+o.k+' · AG '+b,'',r=>at(r)&&r.bucket===b,null,
+        v?` style="background:rgba(234,88,12,${(.05+v/max*.4).toFixed(2)})"`:'');}).join('')+'</tr>';}).join('')+
+    (rows.length>30?`<tr><td colspan="${4+TZ_AG.length}" style="color:var(--mut)">+ ${fmtN(rows.length-30)} more locations (in the CSV)</td></tr>`:'')+'</tbody>';
+  TZ_EXPORT.stuck=rows.map(o=>Object.assign({[locLbl]:o.k,Value:Math.round(o.t.val),Bags:o.t.bags.size,AWBs:o.t.awb},
+    Object.fromEntries(TZ_AG.map(b=>['AG '+b,Math.round(o.b[b])]))));
+}
+
+/* ---------- AG detail table ---------- */
+const TZ_AG_COLS=[
+  {l:'Value',f:a=>a.val,fmt:fmtINR,bar:1},
+  {l:'Bags',f:a=>a.bags.size,lvl:'bag'},
+  {l:'AWBs',f:a=>a.awb},
+  {l:'Forward',f:a=>a.fwd,p:r=>!tzRev(r)},
+  {l:'Reverse',f:a=>a.rev,p:tzRev},
+  {l:'HOV',f:a=>a.hov,p:tzHov},
+  {l:'Volumetric',f:a=>a.vol,p:tzVol},
+  {l:'Misrouted',f:a=>a.mis,p:tzMis},
+  {l:'Trips',f:a=>a.trips.size,lvl:'bag'}
+];
+function tzRenderAgTbl(){
+  const m=tzAgAgg(); const exp=[];
+  let h='<thead><tr><th>Type · AG</th>'+TZ_AG_COLS.map(c=>`<th class="num">${c.l}</th>`).join('')+'<th class="num">% of type value</th></tr></thead><tbody>';
+  TZ_TYPES.forEach(t=>{
+    const tot=tzAcc();TZ_ROWS.forEach(r=>{if(tzType(r)===t.k)tzAdd(tot,r);});
+    const maxV=Math.max(1,...TZ_AG.map(b=>m[t.k][b].val));
+    const line=(lab,a,base,cls)=>`<tr class="${cls||''}" style="--kb:${t.bg};--kc:${t.clr}"><td>${lab}</td>`+TZ_AG_COLS.map(c=>{
+        const n=c.f(a), txt=(c.fmt?c.fmt(n):fmtN(n))+(c.bar&&cls!=='tz-grp'&&n?`<span class="tz-vbar" style="width:${Math.round(n/maxV*60)}px"></span>`:'');
+        return tzCell(n,txt,t.label+' · '+(cls==='tz-grp'?'all AG':lab)+' · '+c.l,'',c.p?r=>base(r)&&c.p(r):base,c.lvl);}).join('')+
+      `<td class="num">${tot.val?(a.val/tot.val*100).toFixed(1)+'%':'—'}</td></tr>`;
+    h+=line(`<span class="tz-sw" style="background:${t.clr}"></span>${t.label}`,tot,r=>tzType(r)===t.k,'tz-grp');
+    TZ_AG.forEach(b=>{const a=m[t.k][b];if(!a.awb)return;
+      h+=line('&nbsp;&nbsp;&nbsp;AG '+b+' days',a,r=>tzType(r)===t.k&&r.bucket===b);
+      exp.push({Type:t.label,AG:b,Value:Math.round(a.val),Bags:a.bags.size,AWBs:a.awb,Forward:a.fwd,Reverse:a.rev,HOV:a.hov,Volumetric:a.vol,Misrouted:a.mis,Trips:a.trips.size});});
+  });
+  $('#tzAgTbl').innerHTML=h+'</tbody>';
+  TZ_EXPORT.ag=exp;
+  $('#tzDefs').innerHTML='<b>How these are counted.</b> Tertiary LM = movement_type "Tertiary (LM - LM)"; Zonal = movement_type "Zonal". '+
+    'AG = in-transit ageing bucket from intransit_ageing (2, 3 … 7, 8-10, 11-15, 16-30, 30+). Bags = distinct Manifest_code. '+
+    'Forward / Reverse = flag. HOV = HOV_flag "HOV". Volumetric = Volumetric_flag "Volumetric". '+
+    'Misrouted = misroute_location filled in, or error_scan_flag "yes". Global filters and the Zone / Flow / Ageing pickers above apply.';
+}
+
+/* =============================================================
+   TRIPS
+============================================================= */
+const tzDayKey=d=>{const m=String(d||'').match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);return m?m[3]+m[2].padStart(2,'0')+m[1].padStart(2,'0'):'';};
+const tzDayLbl=k=>k?k.slice(6,8)+'-'+k.slice(4,6)+'-'+k.slice(0,4):'No IT Date';
+function tzBuildTrips(){
+  const m=new Map();
+  for(const r of TZ_ROWS){
+    const code=r.trip_code; if(!code)continue;
+    let g=m.get(code);
+    if(!g){g={code,rows:[],a:tzAcc(),types:{},veh:new Set(),vendor:new Map(),day:'~'};m.set(code,g);}
+    g.rows.push(r);tzAdd(g.a,r);
+    const t=tzType(r);g.types[t]=(g.types[t]||0)+(r.Product_value||0);
+    if(r.vehicle_number)g.veh.add(r.vehicle_number);
+    if(r.vendor_name&&r.vendor_name!=='Unknown')g.vendor.set(r.vendor_name,(g.vendor.get(r.vendor_name)||0)+1);
+    const dk=tzDayKey(r['IT Date']);if(dk&&dk<g.day)g.day=dk;
+  }
+  const out=[...m.values()];
+  out.forEach(g=>{
+    g.type=Object.entries(g.types).sort((a,b)=>b[1]-a[1])[0][0];
+    if(g.day==='~')g.day='';
+    g.vendorName=[...g.vendor.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]||'';
+    g.vehTxt=[...g.veh].join(', ');
+    g.route=tzRoute(g.rows);
+    g.search=(g.code+' '+g.vehTxt+' '+g.vendorName+' '+g.route.map(s=>s.name).join(' ')).toLowerCase();
+  });
+  return out;
+}
+/* origin = MM_origin of the earliest bag put in transit; touchpoints = each
+   MM_destination in the order its first bag went in transit; the last one is
+   the destination. A destination equal to the origin (Delhi -> Hyderabad ->
+   Delhi) is kept as a separate final stop. */
+function tzRoute(rows){
+  const srt=rows.slice().sort((a,b)=>{const x=vhTs(a)||'~',y=vhTs(b)||'~';return x<y?-1:x>y?1:0;});
+  const origin=(srt.find(r=>vhOk(r.MM_origin))||{}).MM_origin||'Unknown';
+  const stops=[{name:origin,role:'o',rows:[],load:srt.filter(r=>r.MM_origin===origin)}];
+  const seen=new Map();
+  srt.forEach(r=>{const d=r.MM_destination||'Unknown';let s=seen.get(d);
+    if(!s){s={name:d,role:'t',rows:[],ts:vhTs(r)||'~'};seen.set(d,s);}
+    s.rows.push(r);});
+  let list=[...seen.values()];
+  const back=list.filter(s=>s.name===origin); list=list.filter(s=>s.name!==origin).concat(back);
+  list.forEach(s=>stops.push(s));
+  if(stops.length>1)stops[stops.length-1].role='d';
+  return stops;
+}
+function tzRenderTrips(){
+  TZ_TRIPS=tzBuildTrips();
+  /* per-day table + chart */
+  const days=new Map();
+  TZ_TRIPS.forEach(g=>{let d=days.get(g.day);if(!d){d={day:g.day};TZ_TYPES.forEach(t=>d[t.k]={trips:0,veh:new Set(),val:0,bags:new Set(),awb:0});days.set(g.day,d);}
+    const o=d[g.type];o.trips++;g.veh.forEach(v=>o.veh.add(v));
+    g.rows.forEach(r=>{const x=d[tzType(r)];x.val+=r.Product_value||0;x.awb++;if(r.Manifest_code)x.bags.add(r.Manifest_code);});});
+  const dl=[...days.values()].sort((a,b)=>(b.day||'0').localeCompare(a.day||'0'));
+  const sel=$('#tzTripDay');
+  sel.innerHTML='<option value="">All days</option>'+dl.map(d=>`<option value="${d.day}"${d.day===TZ_TRIPDAY?' selected':''}>${tzDayLbl(d.day)}</option>`).join('');
+  if(TZ_TRIPDAY&&!days.has(TZ_TRIPDAY))TZ_TRIPDAY='';
+  $('#tzDayLegend').innerHTML=TZ_TYPES.map(t=>`<span><span class="tz-sw" style="background:${t.clr}"></span>${t.label} trips</span>`).join('');
+  const chartDays=dl.filter(d=>d.day).slice(0,31).reverse();
+  if(TZ_CH.day)TZ_CH.day.destroy();
+  TZ_CH.day=new Chart($('#tzDayChart'),{type:'bar',
+    data:{labels:chartDays.map(d=>tzDayLbl(d.day).slice(0,5)),
+      datasets:TZ_TYPES.map(t=>({label:t.label,data:chartDays.map(d=>d[t.k].trips),backgroundColor:t.clr,borderRadius:4,borderSkipped:'bottom',maxBarThickness:16}))},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
+      tooltip:{callbacks:{title:c=>tzDayLbl(chartDays[c[0].dataIndex].day),
+        label:c=>{const o=chartDays[c.dataIndex][TZ_TYPES[c.datasetIndex].k];return c.dataset.label+': '+fmtN(o.trips)+' trips · '+fmtN(o.veh.size)+' vehicles · '+fmtINR(o.val);}}}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{beginAtZero:true,grid:{color:'#EEF0F6'},border:{display:false},ticks:{precision:0,font:{size:10}}}},
+      onHover:(e,el)=>{e.native.target.style.cursor=el.length?'pointer':'default';},
+      onClick:(e,el)=>{if(!el.length)return;TZ_TRIPDAY=chartDays[el[0].index].day;TZ_TRIPT=TZ_TYPES[el[0].datasetIndex].k;
+        $('#tzTripDay').value=TZ_TRIPDAY;$$('#tzTripType button').forEach(b=>b.classList.toggle('on',b.dataset.t===TZ_TRIPT));
+        TZ_TRIPLIM=60;tzRenderTripList();tzMarkDay();}}});
+  const hd=TZ_TYPES.map(t=>`<th class="num" style="border-left:2px solid ${t.clr}">${t.label} trips</th><th class="num">Vehicles</th><th class="num">Value</th><th class="num">Bags</th><th class="num">AWBs</th>`).join('');
+  $('#tzDayTbl').innerHTML=`<thead><tr><th>Trip day (IT Date)</th>${hd}<th class="num">Total trips</th><th class="num">Total value</th></tr></thead><tbody>`+
+    dl.map(d=>{const inDay=g=>g.day===d.day;
+      return `<tr data-day="${d.day}" style="cursor:pointer"><td><b>${tzDayLbl(d.day)}</b></td>`+TZ_TYPES.map(t=>{const o=d[t.k];
+        const tripCodes=new Set(TZ_TRIPS.filter(g=>inDay(g)&&g.type===t.k).map(g=>g.code));
+        const pr=r=>tripCodes.has(r.trip_code)&&tzType(r)===t.k, prAll=r=>tripCodes.has(r.trip_code);
+        const lab=t.label+' trips on '+tzDayLbl(d.day);
+        return `<td class="num${o.trips?' q':' z0'}" style="border-left:2px solid ${t.clr}"${o.trips?tzQ(lab,'',prAll,'bag'):''}>${o.trips?fmtN(o.trips):'—'}</td>`+
+          `<td class="num">${o.veh.size?fmtN(o.veh.size):'—'}</td>`+
+          tzCell(o.val,fmtINR(o.val),lab+' · value','',pr)+tzCell(o.bags.size,fmtN(o.bags.size),lab+' · bags','',pr,'bag')+tzCell(o.awb,fmtN(o.awb),lab+' · AWBs','',pr);}).join('')+
+        `<td class="num"><b>${fmtN(TZ_TYPES.reduce((s,t)=>s+d[t.k].trips,0))}</b></td><td class="num"><b>${fmtINR(TZ_TYPES.reduce((s,t)=>s+d[t.k].val,0))}</b></td></tr>`;}).join('')+'</tbody>';
+  TZ_EXPORT.day=dl.map(d=>Object.assign({Day:tzDayLbl(d.day)},...TZ_TYPES.map(t=>{const o=d[t.k];
+    return {[t.label+' trips']:o.trips,[t.label+' vehicles']:o.veh.size,[t.label+' value']:Math.round(o.val),[t.label+' bags']:o.bags.size,[t.label+' AWBs']:o.awb};})));
+  const noTrip=TZ_ROWS.filter(r=>!r.trip_code).length;
+  $('#tzTripSub').textContent='Largest value first'+(noTrip?' · '+fmtN(noTrip)+' AWBs have no trip code and are not shown':'');
+  tzMarkDay();
+  tzRenderTripList();
+}
+function tzMarkDay(){$$('#tzDayTbl tr[data-day]').forEach(tr=>tr.style.background=tr.dataset.day===TZ_TRIPDAY&&TZ_TRIPDAY?'#EEF0FF':'');}
+function tzRouteTxt(g){const R=g.route;if(R.length<=4)return R.map(s=>s.name).join(' → ');
+  return R[0].name+' → '+R[1].name+' → +'+(R.length-3)+' → '+R[R.length-1].name;}
+function tzRenderTripList(){
+  let L=TZ_TRIPS.filter(g=>(!TZ_TRIPT||g.type===TZ_TRIPT)&&(!TZ_TRIPDAY||g.day===TZ_TRIPDAY)&&(!TZ_TRIPQ||g.search.includes(TZ_TRIPQ)));
+  L.sort((a,b)=>b.a.val-a.a.val);
+  $('#tzTripCount').textContent=fmtN(L.length);
+  const max=Math.max(1,...L.slice(0,1).map(g=>g.a.val));
+  $('#tzTripList').innerHTML=L.slice(0,TZ_TRIPLIM).map(g=>{const t=TZ_BY[g.type];
+    return `<div class="tz-trip${g.code===TZ_TRIPSEL?' on':''}" data-trip="${rmEsc(g.code)}" style="--kc:${t.clr};--kb:${t.bg}">
+      <div class="t1">${rmEsc(g.code)} <span class="tz-chip">${t.label}</span><span class="d">${tzDayLbl(g.day)}</span></div>
+      <div class="t2">🚚 ${tzE(g.vehTxt)} · ${tzE(g.vendorName)}</div>
+      <div class="t2" title="${rmEsc(g.route.map(s=>s.name).join(' → '))}">📍 ${rmEsc(tzRouteTxt(g))}</div>
+      <div class="t3"><span><b>${fmtINR(g.a.val)}</b></span><span><b>${fmtN(g.a.bags.size)}</b> bags</span><span><b>${fmtN(g.a.awb)}</b> AWBs</span><span>${fmtN(g.a.age)}d max</span></div>
+      <div class="bar"><i style="width:${(g.a.val/max*100).toFixed(1)}%"></i></div></div>`;}).join('')||'<div class="tz-empty">No trips match.</div>';
+  $('#tzTripMore').style.display=L.length>TZ_TRIPLIM?'':'none';
+  if(!TZ_TRIPSEL||!L.some(g=>g.code===TZ_TRIPSEL)){TZ_TRIPSEL=L.length?L[0].code:null;
+    const f=$('#tzTripList .tz-trip');if(f)f.classList.add('on');}
+  tzRenderMap();
+}
+
+/* ---------- route map for the selected trip ---------- */
+function tzRenderMap(){
+  const host=$('#tzMapCard'), g=TZ_TRIPS.find(x=>x.code===TZ_TRIPSEL);
+  if(!g){host.innerHTML='<div class="tz-empty">Pick a trip on the left to see its route.</div>';return;}
+  const t=TZ_BY[g.type], R=g.route, inTrip=r=>r.trip_code===g.code, lab='Trip '+g.code;
+  const kp=(l,v,pred,lvl)=>`<div${tzQ(lab+' · '+l,'',pred,lvl)}><div class="l">${l}</div><div class="v">${v}</div></div>`;
+  /* layout: stops spread left to right on a gentle zigzag, joined by street-style elbows */
+  const n=R.length, gap=n>8?120:Math.max(130,Math.floor(760/Math.max(1,n-1))), W=Math.max(820,80+gap*(n-1)+80), H=330;
+  const P=R.map((s,i)=>({x:70+i*gap,y:n===1?165:[175,95,215,125,235,85][i%6]}));
+  const maxStop=R.slice(1).reduce((b,s,i)=>{const v=s.rows.reduce((a,r)=>a+(r.Product_value||0),0);return v>b.v?{v,i:i+1}:b;},{v:-1,i:-1});
+  let path='';
+  for(let i=1;i<n;i++){const a=P[i-1],b=P[i],xm=Math.round((a.x+b.x)/2);
+    const hot=i===maxStop.i;
+    path+=`<path d="M${a.x},${a.y} H${xm} V${b.y} H${b.x}" fill="none" stroke="${hot?'#EA580C':'#1E293B'}" stroke-width="${hot?3:2}" stroke-linejoin="round" marker-end="url(#tzArr${hot?'H':''})"/>`;}
+  const stopSvg=R.map((s,i)=>{const p=P[i], rows=i===0?s.load:s.rows, v=rows.reduce((a,r)=>a+(r.Product_value||0),0),
+      bags=new Set(rows.map(r=>r.Manifest_code).filter(Boolean)).size, end=s.role!=='t';
+      const pred=i===0?r=>inTrip(r)&&r.MM_origin===s.name:r=>inTrip(r)&&r.MM_destination===s.name;
+      const roleTxt=s.role==='o'?'Origin · loaded':s.role==='d'?'Destination':'Touchpoint '+i;
+      const nm=s.name.length>22?s.name.slice(0,21)+'…':s.name, up=p.y<150;
+      const ty=up?p.y-40:p.y+28;
+      return `<g class="stop"${tzQ(lab+' · '+roleTxt+' · '+s.name,'',pred,'bag')}><title>${rmEsc(s.name)} — ${roleTxt}: ${fmtN(rows.length)} AWBs, ${fmtN(bags)} bags, ${fmtINR(v)}</title>
+        <circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"/>
+        ${end?`<circle class="o" cx="${p.x}" cy="${p.y}" r="10" fill="#2563EB" stroke="#fff" stroke-width="3"/>`
+             :`<circle class="o" cx="${p.x}" cy="${p.y}" r="11" fill="#D9F99D" stroke="#65A30D" stroke-width="2"/><circle cx="${p.x}" cy="${p.y}" r="2.5" fill="#1E293B"/>`}
+        <text x="${p.x}" y="${ty}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">${rmEsc(nm)}</text>
+        <text x="${p.x}" y="${ty+14}" text-anchor="middle" font-size="10" fill="#64748B">${i===0?'loads ':''}${fmtN(rows.length)} AWBs · ${fmtINR(v)}</text></g>`;}).join('');
+  const grid=`<pattern id="tzGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#E5E7EB" stroke-width="1"/></pattern>`;
+  const svg=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Route of trip ${rmEsc(g.code)}: ${rmEsc(R.map(s=>s.name).join(' to '))}">
+    <defs>${grid}<marker id="tzArr" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1E293B"/></marker>
+    <marker id="tzArrH" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#EA580C"/></marker></defs>
+    <rect width="${W}" height="${H}" fill="url(#tzGrid)"/>${path}${stopSvg}
+    ${maxStop.i>0?`<text x="12" y="${H-12}" font-size="10.5" fill="#EA580C" font-weight="700">━ orange leg = stop holding the most value</text>`:''}</svg>`;
+  const tl=R.map((s,i)=>(i?'<span class="ln"></span>':'')+`<span class="dt${s.role!=='t'?' e':''}"><i></i>${i===0?'Start':s.role==='d'?'End':'TP '+i}<br><b style="color:#1E293B">${rmEsc(s.name.length>12?s.name.slice(0,11)+'…':s.name)}</b></span>`).join('');
+  const late=g.a.age>7;
+  const stopRows=R.map((s,i)=>{const rows=i===0?s.load:s.rows, v=rows.reduce((a,r)=>a+(r.Product_value||0),0),
+      bags=new Set(rows.map(r=>r.Manifest_code).filter(Boolean)), locs=[...new Set(rows.map(tzLoc).filter(Boolean))],
+      pred=i===0?r=>inTrip(r)&&r.MM_origin===s.name:r=>inTrip(r)&&r.MM_destination===s.name,
+      nm=lab+' · '+s.name, role=s.role==='o'?'Origin (loaded here)':s.role==='d'?'Destination':'Touchpoint';
+      return `<tr><td class="num">${i+1}</td><td><b>${tzE(s.name)}</b></td><td>${role}</td>`+
+        tzCell(rows.length,fmtN(rows.length),nm+' · AWBs','',pred)+tzCell(bags.size,fmtN(bags.size),nm+' · bags','',pred,'bag')+
+        tzCell(v,fmtINR(v),nm+' · value','',pred)+
+        `<td class="num">${fmtN(rows.reduce((a,r)=>Math.max(a,r.intransit_ageing),0))}</td><td>${locs.length?rmEsc(locs.slice(0,3).join(', '))+(locs.length>3?' +'+(locs.length-3):''):'—'}</td></tr>`;}).join('');
+  host.innerHTML=`<div class="tz-map-head"><h3>${rmEsc(g.code)}</h3><span class="tz-chip" style="--kc:${t.clr};--kb:${t.bg}">${t.label}</span>
+      <span class="st${late?' late':''}">In transit · max ageing ${fmtN(g.a.age)} d</span>
+      <span style="margin-left:auto;font-size:12px;color:var(--mut)">🚚 <b style="color:var(--ink)">${tzE(g.vehTxt)}</b> · ${tzE(g.vendorName)} · trip day ${tzDayLbl(g.day)}</span></div>
+    <div class="tz-map-kpis">${kp('Value',fmtINR(g.a.val),inTrip)}${kp('Bags',fmtN(g.a.bags.size),inTrip,'bag')}${kp('AWBs',fmtN(g.a.awb),inTrip)}
+      ${kp('Stops',fmtN(R.length),inTrip,'lane')}${kp('Misrouted',fmtN(g.a.mis),r=>inTrip(r)&&tzMis(r))}${kp('HOV',fmtN(g.a.hov),r=>inTrip(r)&&tzHov(r))}
+      ${kp('Volumetric',fmtN(g.a.vol),r=>inTrip(r)&&tzVol(r))}${kp('Fwd / Rev',fmtN(g.a.fwd)+' / '+fmtN(g.a.rev),inTrip)}</div>
+    <div class="tz-map-svg">${svg}</div>
+    <div class="tz-tl">${tl}</div>
+    <div style="padding:0 18px 16px"><div class="tz-wrap" style="max-height:300px;margin-top:0"><table class="tz-tbl">
+      <thead><tr><th class="num">#</th><th>Stop (MM destination)</th><th>Role</th><th class="num">AWBs</th><th class="num">Bags</th><th class="num">Value</th><th class="num">Max ageing</th><th>Current location of bags</th></tr></thead>
+      <tbody>${stopRows}</tbody></table></div>
+      <div class="tz-note">Stops come from the shipments still pending on this trip: the origin is the MM origin of the first bag put in transit (IT Date / Time), each touchpoint is an MM destination in the order its first bag went in transit, and the last one is the destination. Click a stop, a KPI or a number for the bags behind it.</div></div>`;
+}
+
+/* =============================================================
+   DRILL POP-UP · shipment / bag / lane level
+============================================================= */
+let TZ_DLG={rows:[],lvl:'awb',q:'',page:1,out:[],cols:[]};
+const TZ_DLG_PAGE=100;
+const tzFlagHTML=r=>`<span class="tz-flag ${tzRev(r)?'r':'f'}">${r.flag}</span> <span class="tz-flag ${tzVol(r)?'v':'n'}">${tzVol(r)?'Volumetric':'Non-vol'}</span>${tzHov(r)?' <span class="tz-flag h">HOV</span>':''}`;
+const TZ_COLS={
+  awb:[
+    {k:'Awb_number',l:'AWB',c:'mono'},{k:'_type',l:'Type'},{k:'Lane Code',l:'Lane Code'},
+    {k:'MM_origin',l:'MM Origin'},{k:'MM_destination',l:'MM Destination'},
+    {k:'Manifest_origin',l:'Manifest Origin'},{k:'Manifest_Destination',l:'Manifest Destination'},
+    {k:'current_location',l:'Current Location'},{k:'Manifest_code',l:'Bag (Manifest)',c:'mono'},
+    {k:'Product_value',l:'Value ₹',n:1},{k:'intransit_ageing',l:'Ageing (d)',n:1},{k:'bucket',l:'AG'},
+    {k:'_flag',l:'Flag',h:1},{k:'Zone',l:'Zone'},{k:'_mis',l:'Misrouted'},
+    {k:'trip_code',l:'Trip',c:'mono'},{k:'vehicle_number',l:'Vehicle',c:'mono'}],
+  bag:[
+    {k:'Manifest_code',l:'Bag (Manifest)',c:'mono'},{k:'_type',l:'Type'},{k:'Lane Code',l:'Lane Code'},
+    {k:'MM_origin',l:'MM Origin'},{k:'MM_destination',l:'MM Destination'},
+    {k:'Manifest_origin',l:'Manifest Origin'},{k:'Manifest_Destination',l:'Manifest Destination'},
+    {k:'current_location',l:'Current Location'},{k:'awb',l:'AWBs',n:1},{k:'Product_value',l:'Value ₹',n:1},
+    {k:'intransit_ageing',l:'Max ageing (d)',n:1},{k:'bucket',l:'AG'},{k:'fwd',l:'Fwd',n:1},{k:'rev',l:'Rev',n:1},
+    {k:'vol',l:'Volumetric',n:1},{k:'hov',l:'HOV',n:1},{k:'mis',l:'Misrouted',n:1},{k:'Zone',l:'Zone'},
+    {k:'trip_code',l:'Trip',c:'mono'},{k:'vehicle_number',l:'Vehicle',c:'mono'}],
+  lane:[
+    {k:'Lane Code',l:'Lane Code'},{k:'_type',l:'Type'},{k:'MM_origin',l:'MM Origin'},{k:'MM_destination',l:'MM Destination'},
+    {k:'Zone',l:'Zone'},{k:'bags',l:'Bags',n:1},{k:'awb',l:'AWBs',n:1},{k:'Product_value',l:'Value ₹',n:1},
+    {k:'intransit_ageing',l:'Max ageing (d)',n:1},{k:'fwd',l:'Fwd',n:1},{k:'rev',l:'Rev',n:1},
+    {k:'vol',l:'Volumetric',n:1},{k:'hov',l:'HOV',n:1},{k:'mis',l:'Misrouted',n:1},{k:'trips',l:'Trips',n:1}]
+};
+function tzGroup(rows,keyOf){
+  const m=new Map();
+  rows.forEach(r=>{const k=keyOf(r)||'(none)';let o=m.get(k);
+    if(!o){o=Object.assign({},r,{_k:k,_type:(TZ_BY[tzType(r)]||{}).label||r.movement_type,awb:0,Product_value:0,intransit_ageing:0,
+      fwd:0,rev:0,vol:0,hov:0,mis:0,_bags:new Set(),_trips:new Set(),_loc:new Set(),_veh:new Set()});m.set(k,o);}
+    o.awb++;o.Product_value+=r.Product_value||0;
+    if(r.intransit_ageing>=o.intransit_ageing){o.intransit_ageing=r.intransit_ageing;o.bucket=r.bucket;}
+    tzRev(r)?o.rev++:o.fwd++; if(tzVol(r))o.vol++; if(tzHov(r))o.hov++; if(tzMis(r))o.mis++;
+    if(r.Manifest_code)o._bags.add(r.Manifest_code); if(r.trip_code)o._trips.add(r.trip_code);
+    if(r.current_location)o._loc.add(r.current_location); if(r.vehicle_number)o._veh.add(r.vehicle_number);});
+  return [...m.values()].map(o=>{o.bags=o._bags.size;o.trips=o._trips.size;
+    o.current_location=[...o._loc].join(', ');o.vehicle_number=[...o._veh].join(', ');
+    if(o._trips.size>1)o.trip_code=o._trips.size+' trips';return o;});
+}
+function tzOpen(q){
+  const rows=TZ_ROWS.filter(q.pred);
+  TZ_DLG={rows,lvl:q.lvl==='bag'||q.lvl==='lane'?q.lvl:'awb',q:'',page:1,out:[],cols:[],title:q.title};
+  $('#tzDlgTitle').textContent=q.title;
+  const a=tzAcc();rows.forEach(r=>tzAdd(a,r));
+  $('#tzDlgSub').textContent=q.sub||'';
+  const k=(l,v)=>`<div><div class="l">${l}</div><div class="v">${v}</div></div>`;
+  $('#tzDlgK').innerHTML=k('Value',fmtINR(a.val))+k('Bags',fmtN(a.bags.size))+k('AWBs',fmtN(a.awb))+k('Forward / Reverse',fmtN(a.fwd)+' / '+fmtN(a.rev))+
+    k('Misrouted',fmtN(a.mis))+k('HOV',fmtN(a.hov))+k('Volumetric',fmtN(a.vol))+k('Trips · vehicles',fmtN(a.trips.size)+' · '+fmtN(a.veh.size));
+  $('#tzDlgQ').value='';
+  $$('#tzDlgLvl button').forEach(b=>b.classList.toggle('on',b.dataset.l===TZ_DLG.lvl));
+  tzDlgRender();
+  $('#tzOv').classList.add('open');
+}
+function tzDlgBuild(){
+  const D=TZ_DLG;
+  let out=D.lvl==='bag'?tzGroup(D.rows,r=>r.Manifest_code):D.lvl==='lane'?tzGroup(D.rows,r=>r['Lane Code']):
+    D.rows.map(r=>Object.assign({},r,{_type:(TZ_BY[tzType(r)]||{}).label||r.movement_type,
+      _mis:tzMis(r)?(r.misroute_location||'Yes'):'—'}));
+  if(D.q)out=out.filter(o=>D.cols.some(c=>String(o[c.k]??'').toLowerCase().includes(D.q)));
+  out.sort((a,b)=>(b.Product_value||0)-(a.Product_value||0));
+  return out;
+}
+function tzDlgRender(){
+  const D=TZ_DLG; D.cols=TZ_COLS[D.lvl]; D.out=tzDlgBuild();
+  const pages=Math.max(1,Math.ceil(D.out.length/TZ_DLG_PAGE)); if(D.page>pages)D.page=pages;
+  $('#tzDlgHead').innerHTML=D.cols.map(c=>`<th class="${c.n?'num':''}">${c.l}</th>`).join('');
+  $('#tzDlgBody').innerHTML=D.out.slice((D.page-1)*TZ_DLG_PAGE,D.page*TZ_DLG_PAGE).map(o=>'<tr>'+D.cols.map(c=>{
+    if(c.h)return `<td>${tzFlagHTML(o)}</td>`;
+    const v=o[c.k];
+    if(c.n)return `<td class="num">${c.k==='Product_value'?fmtN(Math.round(v)):fmtN(v)}</td>`;
+    if(c.k==='_mis'&&v!=='—')return `<td><span class="tz-flag m">${rmEsc(v)}</span></td>`;
+    return `<td class="${c.c||''}">${tzE(v)}</td>`;}).join('')+'</tr>').join('')||
+    `<tr><td colspan="${D.cols.length}" style="text-align:center;padding:24px;color:var(--mut)">Nothing to show.</td></tr>`;
+  $('#tzDlgCnt').textContent=fmtN(D.out.length)+(D.lvl==='awb'?' shipments':D.lvl==='bag'?' bags':' lanes');
+  $('#tzDlgPg').textContent='Page '+D.page+' / '+pages;
+  $('#tzDlgPrev').disabled=D.page<=1;$('#tzDlgNext').disabled=D.page>=pages;
+}
+function tzDlgClose(){$('#tzOv').classList.remove('open');}
+function tzWireDlg(){
+  $('#tzDlgX').onclick=tzDlgClose;
+  $('#tzOv').addEventListener('click',e=>{if(e.target.id==='tzOv')tzDlgClose();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#tzOv').classList.contains('open'))tzDlgClose();});
+  $('#tzDlgLvl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TZ_DLG.lvl=b.dataset.l;TZ_DLG.page=1;
+    $$('#tzDlgLvl button').forEach(x=>x.classList.toggle('on',x===b));tzDlgRender();});
+  let qt=null;$('#tzDlgQ').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{TZ_DLG.q=e.target.value.trim().toLowerCase();TZ_DLG.page=1;tzDlgRender();},160);};
+  $('#tzDlgPrev').onclick=()=>{TZ_DLG.page--;tzDlgRender();};
+  $('#tzDlgNext').onclick=()=>{TZ_DLG.page++;tzDlgRender();};
+  $('#tzDlgCsv').onclick=()=>{const D=TZ_DLG;
+    lvExport(D.out.slice(0,80000).map(o=>Object.fromEntries(D.cols.map(c=>[c.l,
+      c.h?(o.flag+' / '+(tzVol(o)?'Volumetric':'Non-volumetric')+(tzHov(o)?' / HOV':'')):c.k==='Product_value'?Math.round(o[c.k]||0):(o[c.k]??'')]))),
+      'csv',(D.title||'tertiary_zonal').replace(/[^a-z0-9]+/gi,'_').toLowerCase(),'rows');};
+}
 </script>
 </body>
 </html>
