@@ -1838,6 +1838,15 @@ table.tz-tbl.tl-tbl td.tat-lane{white-space:normal}
 .tl-stops{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px}
 .tl-stop{background:#F1F3FB;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;color:var(--ink)}
 .tl-stop.o{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl-stop small{display:block;font-size:10px;font-weight:700;color:var(--mut);text-align:center}
+.tl-stop.hot{background:#FEE2E2;border-color:#F87171;color:#991B1B}.tl-stop.hot small{color:#B91C1C}
+.tl-stop.zero{background:#fff;color:#94A3B8;border-style:dashed}
+.tl-stop[data-tzq]{cursor:pointer}
+.tl-bar{height:7px;background:#F1F5F9;border-radius:4px;overflow:hidden;margin-bottom:2px}.tl-bar i{display:block;height:100%;background:#F87171}
+.tz-tbl tr.tl-zero td{color:#94A3B8}
+table.tz-tbl.tl-par{min-width:0}
+.tl-tf button b{font-weight:800}
+.tl-k>div[data-tf]{cursor:pointer}.tl-k>div[data-tf]:hover{box-shadow:var(--shadow)}
 .tl-arr{color:var(--mut);font-size:12px}
 .tl-k{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
 .tl-k>div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px}
@@ -12926,6 +12935,12 @@ function tzBuildTrips(){
     g.vendorName=[...g.vendor.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]||'';
     g.vehTxt=[...g.veh].join(', ');
     g.route=tzRoute(g.rows);
+    /* v179: a trip on a planned lane is drawn with every planned stop, in plan
+       order, even where nothing is pending (0), plus any off-plan stop */
+    const lv=new Map();g.rows.forEach(r=>{const c=tatCode(r['Lane Code']);if(c)lv.set(c,(lv.get(c)||0)+(r.Product_value||0));});
+    const pc=[...lv.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0];
+    if(pc){const {S,off}=tatStopSplit(TAT_PLAN[pc],g.rows);g.plan=pc;g.route=S.concat(off.map(o=>Object.assign(o,{name:o.name+' (off plan)'})));
+      if(g.route.length>1&&g.route[g.route.length-1].role!=='d'){g.route.forEach(x=>{if(x.role==='d')x.role='t';});}}
     g.search=(g.code+' '+g.vehTxt+' '+g.vendorName+' '+g.route.map(s=>s.name).join(' ')).toLowerCase();
   });
   return out;
@@ -13029,16 +13044,17 @@ function tzRenderMap(){
     path+=`<path d="M${a.x},${a.y} H${xm} V${b.y} H${b.x}" fill="none" stroke="${hot?'#EA580C':'#1E293B'}" stroke-width="${hot?3:2}" stroke-linejoin="round" marker-end="url(#tzArr${hot?'H':''})"/>`;}
   const stopSvg=R.map((s,i)=>{const p=P[i], rows=i===0?s.load:s.rows, v=rows.reduce((a,r)=>a+(r.Product_value||0),0),
       bags=new Set(rows.map(r=>r.Manifest_code).filter(Boolean)).size, end=s.role!=='t';
-      const pred=i===0?r=>inTrip(r)&&r.MM_origin===s.name:r=>inTrip(r)&&r.MM_destination===s.name;
+      const pred=i===0?r=>inTrip(r)&&(s.al?s.al.has(tatNk(r.MM_origin)):r.MM_origin===s.name):r=>inTrip(r)&&(s.al?s.al.has(tatNk(r.MM_destination)):r.MM_destination===s.name);
+      const zero=i>0&&!rows.length;
       const roleTxt=s.role==='o'?'Origin · loaded':s.role==='d'?'Destination':'Touchpoint '+i;
       const nm=s.name.length>22?s.name.slice(0,21)+'…':s.name, up=p.y<150;
       const ty=up?p.y-40:p.y+28;
       return `<g class="stop"${tzQ(lab+' · '+roleTxt+' · '+s.name,'',pred,'bag')}><title>${rmEsc(s.name)} — ${roleTxt}: ${fmtN(rows.length)} AWBs, ${fmtN(bags)} bags, ${fmtINR(v)}</title>
         <circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"/>
-        ${end?`<circle class="o" cx="${p.x}" cy="${p.y}" r="10" fill="#2563EB" stroke="#fff" stroke-width="3"/>`
+        ${zero?`<circle class="o" cx="${p.x}" cy="${p.y}" r="9" fill="#fff" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 2"/>`:end?`<circle class="o" cx="${p.x}" cy="${p.y}" r="10" fill="#2563EB" stroke="#fff" stroke-width="3"/>`
              :`<circle class="o" cx="${p.x}" cy="${p.y}" r="11" fill="#D9F99D" stroke="#65A30D" stroke-width="2"/><circle cx="${p.x}" cy="${p.y}" r="2.5" fill="#1E293B"/>`}
-        <text x="${p.x}" y="${ty}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E293B">${rmEsc(nm)}</text>
-        <text x="${p.x}" y="${ty+14}" text-anchor="middle" font-size="10" fill="#64748B">${i===0?'loads ':''}${fmtN(rows.length)} AWBs · ${fmtINR(v)}</text></g>`;}).join('');
+        <text x="${p.x}" y="${ty}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${zero?'#94A3B8':'#1E293B'}">${rmEsc(nm)}</text>
+        <text x="${p.x}" y="${ty+14}" text-anchor="middle" font-size="10" fill="${zero?'#94A3B8':'#64748B'}">${zero?'0 pending':(i===0?'loads ':'')+fmtN(rows.length)+' AWBs · '+fmtINR(v)}</text></g>`;}).join('');
   const grid=`<pattern id="tzGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#E5E7EB" stroke-width="1"/></pattern>`;
   const svg=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Route of trip ${rmEsc(g.code)}: ${rmEsc(R.map(s=>s.name).join(' to '))}">
     <defs>${grid}<marker id="tzArr" viewBox="0 0 10 10" refX="16" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1E293B"/></marker>
@@ -13049,9 +13065,9 @@ function tzRenderMap(){
   const late=g.a.age>7;
   const stopRows=R.map((s,i)=>{const rows=i===0?s.load:s.rows, v=rows.reduce((a,r)=>a+(r.Product_value||0),0),
       bags=new Set(rows.map(r=>r.Manifest_code).filter(Boolean)), locs=[...new Set(rows.map(tzLoc).filter(Boolean))],
-      pred=i===0?r=>inTrip(r)&&r.MM_origin===s.name:r=>inTrip(r)&&r.MM_destination===s.name,
-      nm=lab+' · '+s.name, role=s.role==='o'?'Origin (loaded here)':s.role==='d'?'Destination':'Touchpoint';
-      return `<tr><td class="num">${i+1}</td><td><b>${tzE(s.name)}</b></td><td>${role}</td>`+
+      pred=i===0?r=>inTrip(r)&&(s.al?s.al.has(tatNk(r.MM_origin)):r.MM_origin===s.name):r=>inTrip(r)&&(s.al?s.al.has(tatNk(r.MM_destination)):r.MM_destination===s.name),
+      nm=lab+' · '+s.name, role=s.role==='o'?'Origin (loaded here)':s.off?'Not on planned route':s.ret?'Return to origin':s.role==='d'?'Destination':'Touchpoint';
+      return `<tr class="${i>0&&!rows.length?'tl-zero':''}"><td class="num">${i+1}</td><td><b>${tzE(s.name)}</b></td><td>${role}</td>`+
         tzCell(rows.length,fmtN(rows.length),nm+' · AWBs','',pred)+tzCell(bags.size,fmtN(bags.size),nm+' · bags','',pred,'bag')+
         tzCell(v,fmtINR(v),nm+' · value','',pred)+
         `<td class="num">${fmtN(rows.reduce((a,r)=>Math.max(a,r.intransit_ageing),0))}</td><td>${locs.length?rmEsc(locs.slice(0,3).join(', '))+(locs.length>3?' +'+(locs.length-3):''):'—'}</td></tr>`;}).join('');
@@ -13066,7 +13082,7 @@ function tzRenderMap(){
     <div style="padding:0 18px 16px"><div class="tz-wrap" style="max-height:300px;margin-top:0"><table class="tz-tbl">
       <thead><tr><th class="num">#</th><th>Stop (MM destination)</th><th>Role</th><th class="num">AWBs</th><th class="num">Bags</th><th class="num">Value</th><th class="num">Max ageing</th><th>Current location of bags</th></tr></thead>
       <tbody>${stopRows}</tbody></table></div>
-      <div class="tz-note">Stops come from the shipments still pending on this trip: the origin is the MM origin of the first bag put in transit (IT Date / Time), each touchpoint is an MM destination in the order its first bag went in transit, and the last one is the destination. Click a stop, a KPI or a number for the bags behind it.</div></div>`;
+      <div class="tz-note">${g.plan?"Planned route of lane "+rmEsc(g.plan)+": every planned stop in plan order, grey dashed = nothing pending there; off-plan stops at the end. ":""}Stops come from the shipments still pending on this trip: the origin is the MM origin of the first bag put in transit (IT Date / Time), each touchpoint is an MM destination in the order its first bag went in transit, and the last one is the destination. Click a stop, a KPI or a number for the bags behind it.</div></div>`;
 }
 
 /* =============================================================
@@ -13137,7 +13153,7 @@ function tatCode(c){
   if(TAT_NORM_OF!==TAT_PLAN){TAT_NORM={};for(const k in TAT_PLAN){const n=tatNk(k);if(!(n in TAT_NORM))TAT_NORM[n]=k;}TAT_NORM_OF=TAT_PLAN;}
   return TAT_NORM[tatNk(c)]||null;
 }
-let TZ_NOTRIP=0, TAT_BRSET=new Set(), TZ_ROWS_TAT=[], TZ_LANE='', TL_RANK='val', TL_LIM={tertiarylmlm:15,zonal:15};
+let TL_TF='', TZ_NOTRIP=0, TAT_BRSET=new Set(), TZ_ROWS_TAT=[], TZ_LANE='', TL_RANK='val', TL_LIM={tertiarylmlm:15,zonal:15};
 const tatTripKey=r=>r.MM_code||('bag:'+r.Manifest_code);
 const TAT_T={Z:{label:'Zonal',clr:'#D97706',bg:'#FFFBEB'},T:{label:'Tertiary',clr:'#7C3AED',bg:'#F5F3FF'}};
 
@@ -13242,8 +13258,8 @@ function tatBuild(){
     const k=r.MM_code||('bag:'+r.Manifest_code);
     let t=trips.get(k);
     if(!t){t={k,code,st:tatTs(r.mm_it),rc:tatTs(r.mm_rc),veh:r.vehicle_number,o:r.MM_origin,d:r.MM_destination,
-      vendor:r.vendor_name,val:0,awb:0,bags:new Set()};trips.set(k,t);}
-    t.val+=r.Product_value||0;t.awb++;if(r.Manifest_code)t.bags.add(r.Manifest_code);
+      vendor:r.vendor_name,val:0,awb:0,bags:new Set(),tc:''};trips.set(k,t);}
+    t.val+=r.Product_value||0;t.awb++;if(r.Manifest_code)t.bags.add(r.Manifest_code);if(!t.tc&&r.trip_code)t.tc=r.trip_code;
   }
   for(const t of trips.values()){
     const p=TAT_PLAN[t.code];
@@ -13256,6 +13272,19 @@ function tatBuild(){
     else{t.status='ok';L.ok++;}
   }
   TAT_BRSET=new Set();for(const t of trips.values())if(t.status==='br')TAT_BRSET.add(t.k);
+  /* v179: group MM trips into assigned trips (trip_code; an MM with no trip code
+     stands alone). A trip is breached when any of its MMs ran past the TAT. */
+  for(const L of lanes.values()){
+    const G=new Map();
+    for(const t of L.trips){const id=t.tc||('MM '+t.k);let g=G.get(id);
+      if(!g){g={id,tc:t.tc,mms:[],veh:new Set(),st:null,val:0,awb:0,bags:new Set(),br:0,open:0,worst:null,status:'nt'};G.set(id,g);}
+      g.mms.push(t);if(t.veh)g.veh.add(t.veh);g.val+=t.val;g.awb+=t.awb;t.bags.forEach(b=>g.bags.add(b));
+      if(t.st!=null&&(g.st==null||t.st<g.st))g.st=t.st;
+      if(t.status==='br'){g.br++;if(t.open)g.open++;if(g.worst==null||t.over>g.worst)g.worst=t.over;}
+    }
+    for(const g of G.values())g.status=g.br?'br':g.mms.some(t=>t.status==='ok')?'ok':'nt';
+    L.T=[...G.values()];L.nT=L.T.length;L.brT=L.T.filter(g=>g.status==='br').length;L.okT=L.T.filter(g=>g.status==='ok').length;
+  }
   return {asOf,lanes:[...lanes.values()],noPlan:[...noPlan.values()].sort((a,b)=>b.val-a.val)};
 }
 
@@ -13316,6 +13345,7 @@ function tatRender(){
 function tatTouch(p){const legs=p[10]||[];const round=legs.length>1&&legs[legs.length-1][1]===legs[0][0];return Math.max(1,legs.length-(round?1:0));}
 /* ===== v178: top lanes + lane detail ===== */
 function tlPick(lc,scroll){
+  if(tatNk(lc)!==tatNk(TZ_LANE)&&!arguments[2])TL_TF=TL_TF||'';
   TZ_LANE=(lc||'').trim(); TZ_TRIPSEL=null; renderTZ(true);
   if(TZ_LANE)setTimeout(()=>$('#tlLane').scrollIntoView({behavior:'smooth',block:'start'}),30);
 }
@@ -13335,25 +13365,45 @@ function tlRender(){
   TZ_TYPES.forEach(t=>{
     const rows=all.filter(o=>o.t===t.k).sort((a,b)=>key(b)-key(a)||b.a.val-a.a.val);
     const tot=rows.reduce((s,o)=>s+o.a.val,0);
-    const head='<thead><tr><th>#</th><th>Lane code</th><th class="num">Value pending</th><th class="num">Bags</th><th class="num">AWBs</th><th class="num">Max age</th><th class="num">Plan TAT</th><th class="num" title="breached MM trips / all MM trips">Breached / trips</th><th class="num">₹ Breached</th></tr></thead>';
+    const head='<thead><tr><th>#</th><th>Lane code</th><th class="num">Value pending</th><th class="num">Bags</th><th class="num">AWBs</th><th class="num">Max age</th><th class="num">Plan TAT</th><th class="num" title="breached trips / assigned trips (trip code; an MM without a trip code counts as its own trip). Click to list them below.">Breached / trips</th><th class="num">₹ Breached</th></tr></thead>';
     const body=rows.slice(0,TL_LIM[t.k]).map((o,i)=>{const L=o.L,base=r=>tzType(r)===t.k&&r['Lane Code']===o.lc;
       const tat=o.pc?tatH(TAT_PLAN[o.pc][4]):'<span title="This lane code is not in the transport plan" style="color:#94A3B8">no plan</span>';
       return `<tr class="${L&&L.br?'tat-red':''}${selK&&tatNk(o.lc)===selK?' tat-sel':''}" data-tl="${rmEsc(o.lc)}"><td>${i+1}</td><td class="tat-lane" title="Open this lane below">${rmEsc(o.lc)}</td>`+
         tzCell(o.a.val,fmtINR(o.a.val),o.lc+' · value pending','',base)+
         tzCell(o.a.bags.size,fmtN(o.a.bags.size),o.lc+' · bags','',base,'bag')+tzCell(o.a.awb,fmtN(o.a.awb),o.lc+' · AWBs','',base)+
         `<td class="num">${fmtN(o.a.age)}d</td><td class="num">${tat}</td>`+
-        (L&&L.br?`<td class="num q tat-brn"${tzQ(o.lc+' · trips over TAT','Plan TAT '+tatH(L.p[4])+' · '+L.br+' of '+L.n+' trips breached',
-            r=>tatCode(r['Lane Code'])===L.code&&TAT_BRSET.has(tatTripKey(r)),'bag',TZ_ROWS_TAT)}>${fmtN(L.br)} <small style="color:var(--mut);font-weight:600">/ ${fmtN(L.n)}</small></td>`:`<td class="num z0">${L?'0 / '+fmtN(L.n):'—'}</td>`)+
+        (L?`<td class="num q${L.brT?' tat-brn':''}" data-tlbr="${L.brT?'br':''}" title="List this lane's ${L.brT?'breached ':''}trips below">${fmtN(L.brT)} <small style="color:var(--mut);font-weight:600">/ ${fmtN(L.nT)}</small></td>`:`<td class="num z0">—</td>`)+
         `<td class="num">${L&&L.brVal?fmtINR(L.brVal):'—'}</td></tr>`;}).join('');
     $('#tlTbl_'+t.k).innerHTML=head+'<tbody>'+(body||'<tr><td colspan="9" class="tz-empty" style="padding:16px">No pending lanes in this selection.</td></tr>')+'</tbody>';
     const nb=rows.filter(o=>o.L&&o.L.br).length;
     $('#tlCnt_'+t.k).innerHTML=`${fmtN(rows.length)} lanes · ${fmtINR(tot)} pending · <b style="color:#DC2626">${fmtN(nb)} breaching TAT</b>`;
     $('#tlMore_'+t.k).style.display=rows.length>TL_LIM[t.k]?'':'none';
     TZ_EXPORT.tl[t.k]=rows.map((o,i)=>({Rank:i+1,'Lane Code':o.lc,'Value pending':Math.round(o.a.val),Bags:o.a.bags.size,AWBs:o.a.awb,'Max ageing (d)':o.a.age,
-      'Plan TAT (h)':o.pc?+TAT_PLAN[o.pc][4].toFixed(2):'not in plan',Trips:o.L?o.L.n:'',Breached:o.L?o.L.br:'','Value breached':o.L?Math.round(o.L.brVal):''}));
+      'Plan TAT (h)':o.pc?+TAT_PLAN[o.pc][4].toFixed(2):'not in plan',Trips:o.L?o.L.nT:'','Breached trips':o.L?o.L.brT:'','MM trips':o.L?o.L.n:'','Breached MMs':o.L?o.L.br:'','Value breached':o.L?Math.round(o.L.brVal):''}));
   });
   const set=new Set(all.map(o=>o.lc));Object.keys(TAT_PLAN).forEach(k=>set.add(k));
   const dl=$('#tlLaneList');if(dl.dataset.n!==String(set.size)){dl.innerHTML=[...set].sort().map(v=>`<option value="${rmEsc(v)}"></option>`).join('');dl.dataset.n=String(set.size);}
+}
+/* planned stops of a lane, in order. The lane origin (e.g. "Anantpur DC") and the
+   first leg's start (its hub code, e.g. "ATP_Anantapur") are the same place. */
+function tatStops(p){
+  const legs=p[10]||[], o=p[2], first=legs[0]?legs[0][0]:o, oK=tatNk(o), fK=tatNk(first);
+  const out=[{name:o,k:oK,al:new Set([oK,fK]),role:'o'}];
+  legs.forEach((g,i)=>{const nk=tatNk(g[1]), isO=nk===oK||nk===fK;
+    out.push({name:isO?o:g[1],k:isO?oK:nk,al:isO?new Set([oK,fK]):new Set([nk]),role:i===legs.length-1?'d':'t',ret:isO});});
+  return out;
+}
+/* rows -> pendency per planned stop (by MM destination). Each row goes to the first
+   matching stop after the origin; rows for places not on the plan are returned apart. */
+function tatStopSplit(p,rows){
+  const S=tatStops(p).map(s=>Object.assign(s,{rows:[]})), idx=new Map();
+  S.forEach((s,i)=>{if(i===0)return;s.al.forEach(k=>{if(!idx.has(k))idx.set(k,i);});});
+  const off=new Map();
+  for(const r of rows){const k=tatNk(r.MM_destination), i=idx.get(k);
+    if(i!=null)S[i].rows.push(r);
+    else{let o=off.get(k);if(!o){o={name:r.MM_destination||'Unknown',k,al:new Set([k]),role:'t',off:true,rows:[]};off.set(k,o);}o.rows.push(r);}}
+  const ld=rows.filter(r=>S[0].al.has(tatNk(r.MM_origin)));S[0].load=ld.length?ld:rows;
+  return {S,off:[...off.values()].sort((a,b)=>b.rows.length-a.rows.length)};
 }
 function tlLaneRender(){
   const box=$('#tlLaneBody'), lc=TZ_LANE, inp=$('#tlLaneIn');
@@ -13362,35 +13412,63 @@ function tlLaneRender(){
   const nk=tatNk(lc), pc=tatCode(lc), p=pc&&TAT_PLAN[pc], L=pc&&TAT_LAST?TAT_LAST.lanes.find(x=>x.code===pc):null;
   const base=r=>tatNk(r['Lane Code'])===nk;
   const rows=TZ_ROWS_TAT.filter(base), a=tzAcc(); rows.forEach(r=>tzAdd(a,r));
-  const tcodes=new Set(rows.map(r=>r.trip_code).filter(Boolean));
-  const T=p?TAT_T[p[0]]:null;
-  const tile=(l,v,s,red,q)=>`<div class="${red?'red':''}"${q||''}><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||''}</div></div>`;
+  const T=p?TAT_T[p[0]]:null, LL=lc.replace(/'/g,'');
+  const tile=(l,v,s,red,attr)=>`<div class="${red?'red':''}"${attr||''}><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||''}</div></div>`;
   let h=`<div style="margin-top:6px"><b style="font-size:15px;color:var(--ink)">${rmEsc(pc||lc)}</b> `+
     (T?`<span class="tz-chip" style="--kc:${T.clr};--kb:${T.bg}">${T.label}</span> <span class="sub" style="font-size:12px;color:var(--mut)">${rmEsc(p[1])} · from ${rmEsc(p[2])} at ${rmEsc(p[3])} · ${rmEsc(p[8]||'—')} · ${rmEsc(p[9]||'—')}${p[7]!=null?' · '+fmtN(p[7])+' km':''}${p[11]>1?' · '+p[11]+' routes share this code (longest TAT used)':''}</span>`:
       '<span class="tz-chip" style="--kc:#64748B;--kb:#F1F5F9">not in transport plan</span>')+'</div>';
-  if(p){const legs=p[10]||[], stops=[legs[0]?legs[0][0]:p[2]].concat(legs.map(g=>g[1]));
-    h+='<div class="tl-stops">'+stops.map((x,i)=>`${i?'<span class="tl-arr">→</span>':''}<span class="tl-stop${i===0||i===stops.length-1&&x===stops[0]?' o':''}">${rmEsc(x)}</span>`).join('')+
-      `<span class="sub" style="font-size:11.5px;color:var(--mut);margin-left:6px">${tatTouch(p)} touchpoints</span></div>`;}
   const brPred=L?r=>base(r)&&TAT_BRSET.has(tatTripKey(r)):null;
   h+='<div class="tl-k">'+
     tile('Plan TAT',p?tatH(p[4]):'—',p?'run '+tatH(p[5])+' · hold '+tatH(p[6]):'no plan for this code')+
-    tile('MM trips',L?fmtN(L.n):fmtN(new Set(rows.map(tatTripKey)).size),fmtN(tcodes.size)+' trip codes · '+fmtN(a.veh.size)+' vehicles')+
-    tile('Within TAT',L?fmtN(L.ok):'—',L&&L.n?Math.round(L.ok*100/L.n)+'% of trips':'')+
-    tile('Breached',L?fmtN(L.br):'—',L&&L.br?fmtN(L.brOpen)+' still open · worst +'+tatH(L.worst):'',L&&L.br,L&&L.br?tzQ(lc+' · trips over TAT','Plan TAT '+tatH(p[4]),brPred,'bag',TZ_ROWS_TAT):'')+
-    tile('Value breached',L&&L.brVal?fmtINR(L.brVal):'—',L&&L.brAwb?fmtN(L.brAwb)+' AWBs':'',L&&L.brVal>0,L&&L.br?tzQ(lc+' · shipments on breached trips','',brPred,'awb',TZ_ROWS_TAT):'')+
+    tile('Trips assigned',L?fmtN(L.nT):'—',L?fmtN(L.n)+' MM legs · '+fmtN(a.veh.size)+' vehicles':'',false,L?' data-tf="" title="List all trips"':'')+
+    tile('Within TAT',L?fmtN(L.okT):'—',L&&L.nT?Math.round(L.okT*100/L.nT)+'% of trips':'',false,L?' data-tf="ok" title="List trips within TAT"':'')+
+    tile('Breached trips',L?fmtN(L.brT):'—',L&&L.brT?fmtN(L.br)+' MM legs over · worst +'+tatH(L.worst):'',L&&L.brT,L&&L.brT?' data-tf="br" title="List the breached trips"':'')+
+    tile('Value breached',L&&L.brVal?fmtINR(L.brVal):'—',L&&L.brAwb?fmtN(L.brAwb)+' AWBs · click for shipments':'',L&&L.brVal>0,L&&L.br?tzQ(lc+' · shipments on breached trips','',brPred,'awb',TZ_ROWS_TAT):'')+
     tile('Value pending',fmtINR(a.val),fmtN(a.bags.size)+' bags · '+fmtN(a.awb)+' AWBs · '+fmtN(a.age)+'d max',false,a.awb?tzQ(lc+' · all pending','',base,'bag',TZ_ROWS_TAT):'')+
     '</div>';
-  /* trip code for each MM, so a trip row can open the route map */
-  const mm2trip=new Map();rows.forEach(r=>{if(r.trip_code&&!mm2trip.has(tatTripKey(r)))mm2trip.set(tatTripKey(r),r.trip_code);});
-  const legs=p?(p[10]||[]).map((g,i)=>`<tr><td>${i+1}</td><td>${rmEsc(g[0])} → ${rmEsc(g[1])}</td><td class="num">${rmEsc(g[2])}</td><td class="num">${tatH(g[3])}</td><td class="num">${tatH(g[4])}</td></tr>`).join(''):'';
-  const trips=(L?L.trips:[]).slice().sort((x,y)=>(y.over??-1e9)-(x.over??-1e9)).map(t=>{const tc=mm2trip.get(t.k)||'';
-    return `<tr class="${t.status==='br'?'tat-red':''}" data-trip="${rmEsc(tc)}" title="${tc?'Show trip '+rmEsc(tc)+' on the route map':'No trip code on this MM'}"><td>${rmEsc(t.k)}${tc?'<br><small>'+rmEsc(tc)+'</small>':''}</td><td>${rmEsc(t.veh||'—')}</td><td>${rmEsc(t.o)} → ${rmEsc(t.d)}</td>`+
-    `<td class="num">${tatFmtTs(t.st)}</td><td class="num">${t.open?'<i>still open</i>':tatFmtTs(t.rc)}</td>`+
-    `<td class="num">${tatH(t.el)}</td><td class="num"><b>${t.status==='br'?'+'+tatH(t.over):t.status==='ok'?'within':'no start time'}</b></td>`+
-    `<td class="num">${fmtINR(t.val)}</td><td class="num">${fmtN(t.awb)}</td></tr>`;}).join('');
-  h+=`<div class="tat-det" style="margin-top:6px">
-      <div><div class="tat-h">Planned legs</div><div class="tz-wrap" style="max-height:380px"><table class="tz-tbl"><thead><tr><th>#</th><th>Leg</th><th class="num">STD</th><th class="num">Transit</th><th class="num">Halt</th></tr></thead><tbody>${legs||'<tr><td colspan="5" class="tz-empty">This lane code is not in the Zonal FTL / Tertiary FTL tabs.</td></tr>'}</tbody></table></div></div>
-      <div><div class="tat-h">Trips with pending shipments · worst first · click a row for its route map</div><div class="tz-wrap" style="max-height:380px"><table class="tz-tbl"><thead><tr><th>MM code</th><th>Vehicle</th><th>MM leg</th><th class="num">In transit</th><th class="num">Received</th><th class="num">Elapsed</th><th class="num">vs TAT</th><th class="num">Value</th><th class="num">AWBs</th></tr></thead><tbody>${trips||'<tr><td colspan="9" class="tz-empty">'+(p?'No pending trips on this lane in the current selection.':'Trips can only be checked against TAT for lanes in the plan.')+'</td></tr>'}</tbody></table></div></div>
+  /* ---- touchpoint Pareto: every planned stop, pendency or not ---- */
+  if(p){
+    const {S,off}=tatStopSplit(p,rows), val=x=>x.rows.reduce((s,r)=>s+(r.Product_value||0),0);
+    const tot=rows.reduce((s,r)=>s+(r.Product_value||0),0)||1;
+    const ranked=S.slice(1).concat(off).filter(x=>x.rows.length).sort((x,y)=>val(y)-val(x));
+    let cum=0;const rank=new Map(),hot=new Set();ranked.forEach((x,i)=>{rank.set(x,i+1);if(cum<0.8*tot)hot.add(x);cum+=val(x);});
+    const maxV=Math.max(1,...ranked.map(val));
+    const tps=S.slice(1).filter(x=>!x.ret).length, withP=S.slice(1).filter(x=>x.rows.length).length;
+    const chain=S.map((x,i)=>{const v=val(x),n=x.rows.length,cls=i===0||x.ret?'o':hot.has(x)?'hot':n?'':'zero';
+      return `${i?'<span class="tl-arr">→</span>':''}<span class="tl-stop ${cls}"${i&&n?tzQ(lc+' · '+x.name,'pending for this stop (MM destination)',r=>base(r)&&x.al.has(tatNk(r.MM_destination)),'bag',TZ_ROWS_TAT):''} title="${rmEsc(x.name)}${i?': '+fmtN(n)+' AWBs · '+fmtINR(v):' (origin)'}">${rmEsc(x.name)}${i?`<small>${n?fmtINR(v):'0'}</small>`:''}</span>`;}).join('');
+    const prow=(x,i,lab)=>{const v=val(x),n=x.rows.length,bags=new Set(x.rows.map(r=>r.Manifest_code).filter(Boolean)).size,
+        tr=new Set(x.rows.map(r=>r.trip_code||('MM '+r.MM_code))).size,age=x.rows.reduce((m,r)=>Math.max(m,r.intransit_ageing||0),0),
+        pr=r=>base(r)&&x.al.has(tatNk(r.MM_destination)),nm=lc+' · '+x.name;
+      return `<tr class="${hot.has(x)?'tat-red':n?'':'tl-zero'}"><td class="num">${lab}</td><td><b>${rmEsc(x.name)}</b>${x.off?' <small style="color:#B45309">not on planned route</small>':x.ret?' <small>return to origin</small>':''}</td>`+
+        `<td class="num">${rank.has(x)?'#'+rank.get(x):'—'}</td>`+tzCell(n,fmtN(n),nm+' · AWBs','',pr,'awb',TZ_ROWS_TAT)+
+        tzCell(bags,fmtN(bags),nm+' · bags','',pr,'bag',TZ_ROWS_TAT)+tzCell(v,fmtINR(v),nm+' · value','',pr,'awb',TZ_ROWS_TAT)+
+        `<td><div class="tl-bar"><i style="width:${(v/maxV*100).toFixed(1)}%"></i></div><small>${n?(v*100/tot).toFixed(1)+'%':'no pendency'}</small></td>`+
+        `<td class="num">${n?fmtN(tr):'—'}</td><td class="num">${n?fmtN(age)+'d':'—'}</td></tr>`;};
+    h+=`<div class="tat-h" style="margin-top:14px">Touchpoints on the planned route · pendency at each stop (by MM destination) · ${fmtN(withP)} of ${fmtN(tps+(S[S.length-1].ret?1:0))} stops hold pendency</div>
+      <div class="tl-stops">${chain}</div>
+      <div class="tz-wrap" style="max-height:420px"><table class="tz-tbl tl-par"><thead><tr><th class="num">Stop</th><th>Touchpoint</th><th class="num">Pareto</th><th class="num">AWBs</th><th class="num">Bags</th><th class="num">Value</th><th style="min-width:160px">Share of lane value</th><th class="num">Trips</th><th class="num">Max age</th></tr></thead>
+      <tbody>${S.slice(1).map((x,i)=>prow(x,i+1,i+1)).join('')}${off.map(x=>prow(x,0,'+')).join('')}</tbody></table></div>
+      <div class="tz-note">Red = the stops that together hold 80% of this lane's pending value. Grey = planned stop with nothing pending. Click a number for the shipments.</div>`;
+  }
+  /* ---- assigned trips ---- */
+  const TT=(L?L.T:[]).slice().sort((x,y)=>(y.status==='br')-(x.status==='br')||(y.worst??-1e9)-(x.worst??-1e9)||y.val-x.val);
+  const shown=TT.filter(g=>!TL_TF||g.status===TL_TF);
+  const chip=(f,l,n)=>`<button data-tf="${f}" class="${TL_TF===f?'on':''}">${l} <b>${fmtN(n)}</b></button>`;
+  const tripRows=shown.map(g=>{const dests=new Set();g.mms.forEach(t=>dests.add(t.d));
+      const pr=r=>base(r)&&(g.tc?r.trip_code===g.tc:('MM '+tatTripKey(r))===g.id);
+      return `<tr class="${g.status==='br'?'tat-red':''}" data-trip="${rmEsc(g.tc||'')}" title="${g.tc?'Show trip '+rmEsc(g.tc)+' on the route map':'This MM has no trip code'}">`+
+      `<td><b>${rmEsc(g.tc||g.id)}</b></td><td>${rmEsc([...g.veh].join(', ')||'—')}</td><td class="num">${tatFmtTs(g.st)}</td>`+
+      `<td class="num">${g.br?'<b style="color:#DC2626">'+fmtN(g.br)+'</b>':'0'} / ${fmtN(g.mms.length)}${g.open?' <small>('+g.open+' open)</small>':''}</td>`+
+      `<td class="num"><b>${g.status==='br'?'+'+tatH(g.worst):g.status==='ok'?'within':'no start time'}</b></td>`+
+      `<td class="num">${fmtN(dests.size)}</td>`+tzCell(g.val,fmtINR(g.val),'Trip '+(g.tc||g.id)+' · value','',pr,'bag',TZ_ROWS_TAT)+
+      `<td class="num">${fmtN(g.bags.size)}</td><td class="num">${fmtN(g.awb)}</td></tr>`;}).join('');
+  h+=`<div class="tat-det" style="margin-top:14px">
+      <div><div class="tat-h">Planned legs</div><div class="tz-wrap" style="max-height:420px"><table class="tz-tbl"><thead><tr><th>#</th><th>Leg</th><th class="num">STD</th><th class="num">Transit</th><th class="num">Halt</th></tr></thead><tbody>${p?(p[10]||[]).map((g,i)=>`<tr><td>${i+1}</td><td>${rmEsc(g[0])} → ${rmEsc(g[1])}</td><td class="num">${rmEsc(g[2])}</td><td class="num">${tatH(g[3])}</td><td class="num">${tatH(g[4])}</td></tr>`).join(''):'<tr><td colspan="5" class="tz-empty">This lane code is not in the Zonal FTL / Tertiary FTL tabs.</td></tr>'}</tbody></table></div></div>
+      <div><div class="tat-h" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">Trips assigned to this lane · click a trip for its route map
+        <span class="tz-seg tl-tf">${chip('','All',TT.length)}${chip('br','Breached',TT.filter(g=>g.status==='br').length)}${chip('ok','Within TAT',TT.filter(g=>g.status==='ok').length)}</span></div>
+        <div class="tz-wrap" style="max-height:420px"><table class="tz-tbl"><thead><tr><th>Trip</th><th>Vehicle</th><th class="num">First in transit</th><th class="num">MM legs over TAT</th><th class="num">vs TAT</th><th class="num">Stops pending</th><th class="num">Value</th><th class="num">Bags</th><th class="num">AWBs</th></tr></thead>
+        <tbody>${tripRows||'<tr><td colspan="9" class="tz-empty">'+(p?'No trips in this filter.':'Trips can only be checked against TAT for lanes in the plan.')+'</td></tr>'}</tbody></table></div>
+        <div class="tz-note">A trip is one trip code; an MM without a trip code is listed as its own trip. Each MM leg is timed in-transit → received (or to the data refresh while open) against the lane's Total TAT.</div></div>
     </div>`;
   box.innerHTML=h;
 }
@@ -13407,15 +13485,18 @@ function tatWire(){
   /* v178 top lanes + lane detail */
   seg('#tlRank',b=>{TL_RANK=b.dataset.r;TL_LIM={tertiarylmlm:15,zonal:15};tlRender();});
   TZ_TYPES.forEach(t=>{
-    $('#tlTbl_'+t.k).addEventListener('click',e=>{if(e.target.closest('[data-tzq]'))return;const tr=e.target.closest('tr[data-tl]');if(tr)tlPick(tr.dataset.tl);});
+    $('#tlTbl_'+t.k).addEventListener('click',e=>{if(e.target.closest('[data-tzq]'))return;const tr=e.target.closest('tr[data-tl]');if(!tr)return;
+      const bc=e.target.closest('[data-tlbr]');TL_TF=bc?bc.dataset.tlbr:'';tlPick(tr.dataset.tl);});
     $('#tlMore_'+t.k).onclick=()=>{TL_LIM[t.k]+=15;tlRender();};
     $('#tlCsv_'+t.k).onclick=()=>lvExport((TZ_EXPORT.tl||{})[t.k],'csv',t.label.replace(/\s+/g,'_')+'_top_lanes','lanes');
   });
   $('#tlLaneGo').onclick=()=>tlPick($('#tlLaneIn').value.trim(),true);
   $('#tlLaneIn').addEventListener('keydown',e=>{if(e.key==='Enter')tlPick(e.target.value.trim(),true);});
   $('#tlLaneIn').addEventListener('change',e=>tlPick(e.target.value.trim(),true));
-  $('#tlLaneX').onclick=()=>{TZ_LANE='';TZ_TRIPSEL=null;renderTZ(true);};
-  $('#tlLaneBody').addEventListener('click',e=>{if(e.target.closest('[data-tzq]'))return;const tr=e.target.closest('tr[data-trip]');if(!tr||!tr.dataset.trip)return;
+  $('#tlLaneX').onclick=()=>{TL_TF='';TZ_LANE='';TZ_TRIPSEL=null;renderTZ(true);};
+  $('#tlLaneBody').addEventListener('click',e=>{if(e.target.closest('[data-tzq]'))return;
+    const f=e.target.closest('[data-tf]');if(f){TL_TF=f.dataset.tf;tlLaneRender();return;}
+    const tr=e.target.closest('tr[data-trip]');if(!tr||!tr.dataset.trip)return;
     TZ_TRIPSEL=tr.dataset.trip;TZ_TRIPQ='';$('#tzTripQ').value='';TZ_TRIPDAY='';tzRenderTripList();
     $$('#tzTripList .tz-trip').forEach(x=>x.classList.toggle('on',x.dataset.trip===TZ_TRIPSEL));tzRenderMap();
     $('#tzMapCard').scrollIntoView({behavior:'smooth',block:'start'});});
