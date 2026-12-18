@@ -2502,30 +2502,6 @@ table.tz-tbl{border-collapse:collapse;width:100%;font-size:12px}
           </div>
           <div class="card tz-map-card" id="tzMapCard"><div class="tz-empty">Pick a trip on the left to see its route.</div></div>
         </div>
-      </div>
-      <!-- ===== view 3: TAT vs plan (v177) ===== -->
-      <div id="tzViewTat" style="display:none">
-        <div class="tat-kgrid" id="tatKpis"></div>
-        <div class="card tz-card">
-          <div class="card-head" style="flex-wrap:wrap;gap:8px">
-            <div><h3>Lanes vs planned TAT <span class="pill" id="tatCount" style="padding:2px 9px;font-size:11px">0</span></h3>
-              <span class="sub">Each MM trip on a lane is timed from in-transit to received (or to the data refresh if it is still open) and compared with the lane's Total TAT from the Transportation Master Schedule, matched on Lane Code. Red = breached. Click a lane for its planned legs and trips; click a red count for the shipments.</span></div>
-            <div class="card-tools" style="flex-wrap:wrap">
-              <div class="tz-seg" id="tatType"><button data-t="" class="on">Both</button><button data-t="T">Tertiary</button><button data-t="Z">Zonal</button></div>
-              <div class="tz-seg" id="tatShow"><button data-s="br" class="on">Breached only</button><button data-s="all">All lanes</button></div>
-              <input class="tz-in" id="tatQ" placeholder="Search lane, route, origin, vendor…">
-              <button class="tz-btn" id="tatCsv">CSV lanes</button><button class="tz-btn" id="tatTripCsv">CSV trips</button>
-            </div>
-          </div>
-          <div class="tz-wrap" style="max-height:620px"><table class="tz-tbl" id="tatTbl"></table></div>
-          <button class="tz-btn" id="tatMore" style="margin-top:8px;display:none">Show more</button>
-          <div class="tz-note" id="tatNoPlan"></div>
-          <div class="tz-note"><span id="tatSrc"></span> <button class="tz-btn" id="tatNoPlanCsv" style="padding:2px 8px;font-size:11px">CSV lanes not in plan</button>
-            <span id="tatUpWrap" style="display:none"> · <button class="tz-btn" id="tatUpBtn" style="padding:2px 8px;font-size:11px">⬆ Update TAT plan (.xlsx)</button>
-            <input type="file" id="tatUpFile" accept=".xlsx,.xls" style="display:none"> <span id="tatUpMsg"></span></span></div>
-        </div>
-        <div class="card tz-card" id="tatDetail" style="display:none"></div>
-
         <!-- ===== all lanes vs plan ===== -->
         <div style="margin-top:18px">
         <div class="tat-kgrid" id="tatKpis"></div>
