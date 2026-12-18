@@ -1824,6 +1824,30 @@ tr.pj-in-gap td:first-child{box-shadow:inset 3px 0 0 #E23636;}
 .bbd-vh-head{margin:22px 0 0;font-size:14px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;}
 /* ===== TERTIARY & ZONAL (v176) ===== */
 /* TAT vs plan (v177) */
+.tl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.tl-head .sub{font-size:12px;color:var(--mut)}
+.tl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.tl-card{border-top:3px solid var(--kc)}
+.tl-tbl tr[data-tl]{cursor:pointer}
+table.tz-tbl.tl-tbl{min-width:0;font-size:11.5px}
+table.tz-tbl.tl-tbl td,table.tz-tbl.tl-tbl th{padding:6px 6px}
+table.tz-tbl.tl-tbl th{white-space:normal;vertical-align:bottom}
+table.tz-tbl.tl-tbl td.tat-lane{white-space:normal}
+.tl-tbl td.tat-lane{white-space:normal;min-width:150px;max-width:240px}
+.tl-tbl th{white-space:normal}
+.tl-stops{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px}
+.tl-stop{background:#F1F3FB;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;color:var(--ink)}
+.tl-stop.o{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl-arr{color:var(--mut);font-size:12px}
+.tl-k{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+.tl-k>div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px}
+.tl-k .l{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.tl-k .v{font-size:18px;font-weight:800;color:var(--ink);margin-top:3px}
+.tl-k .s{font-size:10.5px;color:var(--mut);margin-top:2px}
+.tl-k>div.red{border-color:#FCA5A5;background:#FEF2F2}.tl-k>div.red .v{color:#DC2626}
+.tl-k>div[data-tzq]{cursor:pointer}.tl-k>div[data-tzq]:hover{box-shadow:var(--shadow)}
+.tat-det tr[data-trip]{cursor:pointer}
+@media(max-width:1200px){.tl-grid{grid-template-columns:1fr}.tl-k{grid-template-columns:repeat(3,1fr)}}
 .tat-kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
 .tz-kpi.tat-q{cursor:pointer}
 .tz-tbl tr.tat-red td{background:#FEF2F2;color:#991B1B}
@@ -2381,11 +2405,7 @@ table.tz-tbl{border-collapse:collapse;width:100%;font-size:12px}
     <!-- ============ PAGE: TERTIARY & ZONAL (v176) ============ -->
     <section class="page" id="page-tz">
       <div class="card mv-filterbar" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px">
-        <div class="tz-tabs">
-          <button class="tz-tab on" data-tzv="pend">📦 Pendency by ageing</button>
-          <button class="tz-tab" data-tzv="trips">🚚 Trips &amp; route map</button>
-          <button class="tz-tab" data-tzv="tat">⏱ TAT vs plan</button>
-        </div>
+        <div style="font-weight:800;color:var(--ink);font-size:13px">Tertiary LM &amp; Zonal · pendency, trips, lanes and TAT on one page</div>
         <div class="tz-fbar">
           <label>Zone</label><select id="tzZone"><option value="">All zones</option></select>
           <label>Flow</label><select id="tzFlow"><option value="">Forward + Reverse</option><option>Forward</option><option>Reverse</option></select>
@@ -2393,8 +2413,6 @@ table.tz-tbl{border-collapse:collapse;width:100%;font-size:12px}
         </div>
       </div>
 
-      <!-- ===== view 1: pendency ===== -->
-      <div id="tzViewPend">
         <div class="tz-kgrid" id="tzKpis"></div>
 
         <div class="card tz-card">
@@ -2406,52 +2424,57 @@ table.tz-tbl{border-collapse:collapse;width:100%;font-size:12px}
           <div class="tz-wrap" style="max-height:none"><table class="tz-tbl" id="tzSumTbl"></table></div>
         </div>
 
-        <div class="tz-grid2">
-          <div class="card tz-card">
-            <div class="card-head">
-              <div><h3>Value by ageing group (AG)</h3>
-                <span class="sub">Sum of Product_value by in-transit ageing bucket</span></div>
-              <div class="card-tools"><div class="tz-seg" id="tzAgMetric"><button data-m="val" class="on">₹ Value</button><button data-m="bags">Bags</button><button data-m="awb">AWBs</button></div></div>
-            </div>
-            <div class="tz-legend" id="tzAgLegend"></div>
-            <div class="tz-chartbox"><canvas id="tzAgChart"></canvas></div>
-            <div class="tz-note">Hover a bar for the exact number; click it to open the shipments behind it.</div>
-          </div>
-          <div class="card tz-card">
-            <div class="card-head">
-              <div><h3>Where it is stuck</h3>
-                <span class="sub" id="tzStuckSub">Value by current location × AG</span></div>
-              <div class="card-tools">
-                <div class="tz-seg" id="tzStuckType"><button data-t="" class="on">Both</button><button data-t="tertiarylmlm">Tertiary LM</button><button data-t="zonal">Zonal</button></div>
-                <button class="tz-btn" id="tzStuckCsv">CSV</button>
-              </div>
-            </div>
-            <div class="tz-wrap" style="max-height:360px"><table class="tz-tbl" id="tzStuckTbl"></table></div>
-          </div>
-        </div>
 
-        <div class="card tz-card">
-          <div class="card-head">
-            <div><h3>Ageing group detail · value, flow, HOV, volumetric, misrouted</h3>
-              <span class="sub">One block per type, one row per AG. Counts are AWBs unless the column says bags.</span></div>
-            <div class="card-tools"><button class="tz-btn" id="tzAgCsv">CSV</button></div>
-          </div>
-          <div class="tz-wrap" style="max-height:none"><table class="tz-tbl" id="tzAgTbl"></table></div>
-          <div class="tz-note" id="tzDefs"></div>
-        </div>
-      </div>
-
-      <!-- ===== view 2: trips ===== -->
-      <div id="tzViewTrips" style="display:none">
         <div class="card tz-card">
           <div class="card-head">
             <div><h3>Trips created per day · Tertiary LM vs Zonal</h3>
-              <span class="sub">A trip is one trip_code with pending shipments; its day is the earliest IT Date on it. Click a day to list its trips below.</span></div>
+              <span class="sub">A trip is one trip_code with pending shipments; its day is the earliest IT Date on it (or the MM in-transit date when the upload has no IT Date). Click a day to list its trips below.</span></div>
             <div class="card-tools"><button class="tz-btn" id="tzDayCsv">CSV</button></div>
           </div>
           <div class="tz-legend" id="tzDayLegend"></div>
           <div class="tz-chartbox" style="height:240px"><canvas id="tzDayChart"></canvas></div>
           <div class="tz-wrap" style="max-height:330px"><table class="tz-tbl" id="tzDayTbl"></table></div>
+        </div>
+
+
+        <!-- ===== top lanes (v178) ===== -->
+        <div class="tl-head">
+          <div><h3 style="margin:0">Top lanes · where pendency is stuck</h3>
+            <span class="sub">Ranked within Tertiary LM and Zonal. Red = at least one trip has run past the lane's planned TAT. Click a lane to open it below.</span></div>
+          <div class="tz-seg" id="tlRank"><button data-r="val" class="on">₹ Value pending</button><button data-r="brv">₹ Value breached</button><button data-r="br">Breached trips</button><button data-r="age">Max ageing</button></div>
+        </div>
+        <div class="tl-grid">
+          <div class="card tz-card tl-card" style="--kc:#7C3AED;--kb:#F5F3FF">
+            <div class="card-head" style="flex-wrap:wrap;gap:8px">
+              <div><h3><span class="tz-sw" style="background:#7C3AED"></span>Tertiary top lanes</h3>
+                <span class="sub" id="tlCnt_tertiarylmlm"></span></div>
+              <div class="card-tools"><button class="tz-btn" id="tlCsv_tertiarylmlm">CSV</button></div>
+            </div>
+            <div class="tz-wrap" style="max-height:560px"><table class="tz-tbl tl-tbl" id="tlTbl_tertiarylmlm"></table></div>
+            <button class="tz-btn" id="tlMore_tertiarylmlm" style="margin-top:8px;display:none">Show more</button>
+          </div>
+          <div class="card tz-card tl-card" style="--kc:#D97706;--kb:#FFFBEB">
+            <div class="card-head" style="flex-wrap:wrap;gap:8px">
+              <div><h3><span class="tz-sw" style="background:#D97706"></span>Zonal top lanes</h3>
+                <span class="sub" id="tlCnt_zonal"></span></div>
+              <div class="card-tools"><button class="tz-btn" id="tlCsv_zonal">CSV</button></div>
+            </div>
+            <div class="tz-wrap" style="max-height:560px"><table class="tz-tbl tl-tbl" id="tlTbl_zonal"></table></div>
+            <button class="tz-btn" id="tlMore_zonal" style="margin-top:8px;display:none">Show more</button>
+          </div>
+        </div>
+
+        <!-- ===== lane focus (v178) ===== -->
+        <div class="card tz-card" id="tlLane">
+          <div class="card-head" style="flex-wrap:wrap;gap:8px">
+            <div><h3>Lane detail</h3><span class="sub">Stops, plan (run · hold · TAT), trips within TAT vs breached, and the values behind them</span></div>
+            <div class="card-tools" style="flex-wrap:wrap">
+              <input class="tz-in" id="tlLaneIn" list="tlLaneList" placeholder="Type or paste a lane code…" style="min-width:320px">
+              <datalist id="tlLaneList"></datalist>
+              <button class="tz-btn" id="tlLaneGo">Show</button><button class="tz-btn" id="tlLaneX">Clear</button>
+            </div>
+          </div>
+          <div id="tlLaneBody"></div>
         </div>
 
         <div class="tz-trip-layout">
@@ -2493,7 +2516,64 @@ table.tz-tbl{border-collapse:collapse;width:100%;font-size:12px}
             <input type="file" id="tatUpFile" accept=".xlsx,.xls" style="display:none"> <span id="tatUpMsg"></span></span></div>
         </div>
         <div class="card tz-card" id="tatDetail" style="display:none"></div>
-      </div>
+
+        <!-- ===== all lanes vs plan ===== -->
+        <div style="margin-top:18px">
+        <div class="tat-kgrid" id="tatKpis"></div>
+        <div class="card tz-card">
+          <div class="card-head" style="flex-wrap:wrap;gap:8px">
+            <div><h3>Lanes vs planned TAT <span class="pill" id="tatCount" style="padding:2px 9px;font-size:11px">0</span></h3>
+              <span class="sub">Each MM trip on a lane is timed from in-transit to received (or to the data refresh if it is still open) and compared with the lane's Total TAT from the Transportation Master Schedule, matched on Lane Code. Red = breached. Click a lane for its planned legs and trips; click a red count for the shipments.</span></div>
+            <div class="card-tools" style="flex-wrap:wrap">
+              <div class="tz-seg" id="tatType"><button data-t="" class="on">Both</button><button data-t="T">Tertiary</button><button data-t="Z">Zonal</button></div>
+              <div class="tz-seg" id="tatShow"><button data-s="br" class="on">Breached only</button><button data-s="all">All lanes</button></div>
+              <input class="tz-in" id="tatQ" placeholder="Search lane, route, origin, vendor…">
+              <button class="tz-btn" id="tatCsv">CSV lanes</button><button class="tz-btn" id="tatTripCsv">CSV trips</button>
+            </div>
+          </div>
+          <div class="tz-wrap" style="max-height:620px"><table class="tz-tbl" id="tatTbl"></table></div>
+          <button class="tz-btn" id="tatMore" style="margin-top:8px;display:none">Show more</button>
+          <div class="tz-note" id="tatNoPlan"></div>
+          <div class="tz-note"><span id="tatSrc"></span> <button class="tz-btn" id="tatNoPlanCsv" style="padding:2px 8px;font-size:11px">CSV lanes not in plan</button>
+            <span id="tatUpWrap" style="display:none"> · <button class="tz-btn" id="tatUpBtn" style="padding:2px 8px;font-size:11px">⬆ Update TAT plan (.xlsx)</button>
+            <input type="file" id="tatUpFile" accept=".xlsx,.xls" style="display:none"> <span id="tatUpMsg"></span></span></div>
+        </div>
+        </div>
+
+        <!-- ===== ageing views ===== -->
+        <div class="tz-grid2">
+          <div class="card tz-card">
+            <div class="card-head">
+              <div><h3>Value by ageing group (AG)</h3>
+                <span class="sub">Sum of Product_value by in-transit ageing bucket</span></div>
+              <div class="card-tools"><div class="tz-seg" id="tzAgMetric"><button data-m="val" class="on">₹ Value</button><button data-m="bags">Bags</button><button data-m="awb">AWBs</button></div></div>
+            </div>
+            <div class="tz-legend" id="tzAgLegend"></div>
+            <div class="tz-chartbox"><canvas id="tzAgChart"></canvas></div>
+            <div class="tz-note">Hover a bar for the exact number; click it to open the shipments behind it.</div>
+          </div>
+          <div class="card tz-card">
+            <div class="card-head">
+              <div><h3>Where it is stuck</h3>
+                <span class="sub" id="tzStuckSub">Value by current location × AG</span></div>
+              <div class="card-tools">
+                <div class="tz-seg" id="tzStuckType"><button data-t="" class="on">Both</button><button data-t="tertiarylmlm">Tertiary LM</button><button data-t="zonal">Zonal</button></div>
+                <button class="tz-btn" id="tzStuckCsv">CSV</button>
+              </div>
+            </div>
+            <div class="tz-wrap" style="max-height:360px"><table class="tz-tbl" id="tzStuckTbl"></table></div>
+          </div>
+        </div>
+
+        <div class="card tz-card">
+          <div class="card-head">
+            <div><h3>Ageing group detail · value, flow, HOV, volumetric, misrouted</h3>
+              <span class="sub">One block per type, one row per AG. Counts are AWBs unless the column says bags.</span></div>
+            <div class="card-tools"><button class="tz-btn" id="tzAgCsv">CSV</button></div>
+          </div>
+          <div class="tz-wrap" style="max-height:none"><table class="tz-tbl" id="tzAgTbl"></table></div>
+          <div class="tz-note" id="tzDefs"></div>
+        </div>
     </section>
     <!-- Tertiary & Zonal drill pop-up (v176) -->
     <div class="tz-ov" id="tzOv">
@@ -3615,6 +3695,14 @@ function fmtINR(v){v=+v||0;const a=Math.abs(v);
   return '₹'+fmtN(Math.round(v));}
 const bucketOf=d=>{d=+d||0;if(d<=2)return'2';if(d<=7)return String(d);if(d<=10)return'8-10';if(d<=15)return'11-15';if(d<=30)return'16-30';return'30+';};
 const s=v=>(v==null?'':String(v).trim());
+/* v178: no IT Date column in the upload -> take the day and time the MM trip
+   went in transit (mm_in_transit_time), so trips get a real day */
+function itFromMM(r,part){
+  const v=r.mm_in_transit_time; if(v==null||v==='')return '';
+  const ms=(typeof tatTs==='function')?tatTs(v):null; if(ms==null)return '';
+  const d=new Date(ms),p=n=>String(n).padStart(2,'0');
+  return part==='d'?p(d.getDate())+'-'+p(d.getMonth()+1)+'-'+d.getFullYear():p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
 function excelDate(v){
   if(v==null||v==='')return '';
   if(v instanceof Date&&!isNaN(v))return v.toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'});
@@ -3738,7 +3826,7 @@ function normalize(r){
     'POD Name':s(r['POD Name'])||'Unknown',Volumetric_flag:s(r.Volumetric_flag)||'Normal',
     Manifest_code:s(r.Manifest_code),trip_code:s(r.trip_code),MM_code:s(r.MM_code),
     'Lane Type':canonLaneType(s(r['Lane Type']))||'Unknown',seal_number:s(r.seal_number),Client:s(r.Client)||'Unknown',
-    'IT Date':excelDate(r['IT Date']),'IT Time':excelTime(r['IT Time']),
+    'IT Date':excelDate(r['IT Date'])||itFromMM(r,'d'),'IT Time':excelTime(r['IT Time'])||(excelDate(r['IT Date'])?'':itFromMM(r,'t')),
     Manifest_origin:s(r.Manifest_origin)||'Unknown',Manifest_Destination:s(r.Manifest_Destination)||'Unknown',
     Manifest_status:s(r.Manifest_status)||'Unknown',
     /* header spelling varies between exports, so accept the usual variants */
@@ -12605,7 +12693,7 @@ function tzAdd(a,r){
   if(r.intransit_ageing>a.age)a.age=r.intransit_ageing;
 }
 /* register a drill: returns an attribute string for the clicked element */
-function tzQ(title,sub,pred,lvl){TZ_Q.push({title,sub,pred,lvl});return ` data-tzq="${TZ_Q.length-1}"`;}
+function tzQ(title,sub,pred,lvl,src){TZ_Q.push({title,sub,pred,lvl,src});return ` data-tzq="${TZ_Q.length-1}"`;}
 function tzCell(n,txt,title,sub,pred,lvl,extra){
   if(!n)return `<td class="num z0"${extra||''}>—</td>`;
   return `<td class="num q"${tzQ(title,sub,pred,lvl)}${extra||''}>${txt}</td>`;
@@ -12622,11 +12710,16 @@ function renderTZ(force){
   TZ_DIRTY=false;
   tzWire();
   tzFillSelects();
-  TZ_ROWS=TZ_VIEW==='tat'?tatScope():tzScope();
+  TZ_ROWS=tzScope(); TZ_ROWS_TAT=tatScope();
   TZ_Q=[];
-  if(TZ_VIEW==='pend'){tzRenderKpis();tzRenderSummary();tzRenderAgChart();tzRenderStuck();tzRenderAgTbl();}
-  else if(TZ_VIEW==='tat'){const up=$('#tatUpWrap');if(up)up.style.display=(CURRENT_USER&&CURRENT_USER.isMaster)?'':'none';tatRender();}
-  else tzRenderTrips();
+  const up=$('#tatUpWrap');if(up)up.style.display=(CURRENT_USER&&(CURRENT_USER.isMaster||CURRENT_USER.isAdmin))?'':'none';
+  /* v178: one page — KPIs, summary, trips per day, top lanes, lane detail,
+     trip list + route map, all lanes vs TAT, then the ageing views */
+  tzRenderKpis();tzRenderSummary();
+  tatRender();          /* builds TAT_LAST, used by the top lanes and lane detail */
+  tlRender();tlLaneRender();
+  tzRenderTrips();
+  tzRenderAgChart();tzRenderStuck();tzRenderAgTbl();
 }
 function tzFillSelects(){
   const z=$('#tzZone'); if(z.dataset.n==String(RAW.length))return;
@@ -12819,8 +12912,8 @@ function tzBuildTrips(){
   for(const r of TZ_ROWS){
     const code=r.trip_code; if(!code)continue;
     let g=m.get(code);
-    if(!g){g={code,rows:[],a:tzAcc(),types:{},veh:new Set(),vendor:new Map(),day:'~'};m.set(code,g);}
-    g.rows.push(r);tzAdd(g.a,r);
+    if(!g){g={code,rows:[],a:tzAcc(),types:{},veh:new Set(),vendor:new Map(),day:'~',lanes:new Set()};m.set(code,g);}
+    g.rows.push(r);g.lanes.add(tatNk(r['Lane Code']));tzAdd(g.a,r);
     const t=tzType(r);g.types[t]=(g.types[t]||0)+(r.Product_value||0);
     if(r.vehicle_number)g.veh.add(r.vehicle_number);
     if(r.vendor_name&&r.vendor_name!=='Unknown')g.vendor.set(r.vendor_name,(g.vendor.get(r.vendor_name)||0)+1);
@@ -12881,7 +12974,7 @@ function tzRenderTrips(){
         $('#tzTripDay').value=TZ_TRIPDAY;$$('#tzTripType button').forEach(b=>b.classList.toggle('on',b.dataset.t===TZ_TRIPT));
         TZ_TRIPLIM=60;tzRenderTripList();tzMarkDay();}}});
   const hd=TZ_TYPES.map(t=>`<th class="num" style="border-left:2px solid ${t.clr}">${t.label} trips</th><th class="num">Vehicles</th><th class="num">Value</th><th class="num">Bags</th><th class="num">AWBs</th>`).join('');
-  $('#tzDayTbl').innerHTML=`<thead><tr><th>Trip day (IT Date)</th>${hd}<th class="num">Total trips</th><th class="num">Total value</th></tr></thead><tbody>`+
+  $('#tzDayTbl').innerHTML=`<thead><tr><th>Trip day (IT Date, else MM in-transit date)</th>${hd}<th class="num">Total trips</th><th class="num">Total value</th></tr></thead><tbody>`+
     dl.map(d=>{const inDay=g=>g.day===d.day;
       return `<tr data-day="${d.day}" style="cursor:pointer"><td><b>${tzDayLbl(d.day)}</b></td>`+TZ_TYPES.map(t=>{const o=d[t.k];
         const tripCodes=new Set(TZ_TRIPS.filter(g=>inDay(g)&&g.type===t.k).map(g=>g.code));
@@ -12893,8 +12986,7 @@ function tzRenderTrips(){
         `<td class="num"><b>${fmtN(TZ_TYPES.reduce((s,t)=>s+d[t.k].trips,0))}</b></td><td class="num"><b>${fmtINR(TZ_TYPES.reduce((s,t)=>s+d[t.k].val,0))}</b></td></tr>`;}).join('')+'</tbody>';
   TZ_EXPORT.day=dl.map(d=>Object.assign({Day:tzDayLbl(d.day)},...TZ_TYPES.map(t=>{const o=d[t.k];
     return {[t.label+' trips']:o.trips,[t.label+' vehicles']:o.veh.size,[t.label+' value']:Math.round(o.val),[t.label+' bags']:o.bags.size,[t.label+' AWBs']:o.awb};})));
-  const noTrip=TZ_ROWS.filter(r=>!r.trip_code).length;
-  $('#tzTripSub').textContent='Largest value first'+(noTrip?' · '+fmtN(noTrip)+' AWBs have no trip code and are not shown':'');
+  TZ_NOTRIP=TZ_ROWS.filter(r=>!r.trip_code).length;
   tzMarkDay();
   tzRenderTripList();
 }
@@ -12902,9 +12994,11 @@ function tzMarkDay(){$$('#tzDayTbl tr[data-day]').forEach(tr=>tr.style.backgroun
 function tzRouteTxt(g){const R=g.route;if(R.length<=4)return R.map(s=>s.name).join(' → ');
   return R[0].name+' → '+R[1].name+' → +'+(R.length-3)+' → '+R[R.length-1].name;}
 function tzRenderTripList(){
-  let L=TZ_TRIPS.filter(g=>(!TZ_TRIPT||g.type===TZ_TRIPT)&&(!TZ_TRIPDAY||g.day===TZ_TRIPDAY)&&(!TZ_TRIPQ||g.search.includes(TZ_TRIPQ)));
+  const laneK=TZ_LANE?tatNk(TZ_LANE):'';
+  let L=TZ_TRIPS.filter(g=>(!laneK||g.lanes.has(laneK))&&(!TZ_TRIPT||g.type===TZ_TRIPT)&&(!TZ_TRIPDAY||g.day===TZ_TRIPDAY)&&(!TZ_TRIPQ||g.search.includes(TZ_TRIPQ)));
   L.sort((a,b)=>b.a.val-a.a.val);
   $('#tzTripCount').textContent=fmtN(L.length);
+  $('#tzTripSub').textContent=(TZ_LANE?'On lane '+TZ_LANE+' · ':'')+'Largest value first'+(TZ_NOTRIP?' · '+fmtN(TZ_NOTRIP)+' AWBs have no trip code and are not shown':'');
   const max=Math.max(1,...L.slice(0,1).map(g=>g.a.val));
   $('#tzTripList').innerHTML=L.slice(0,TZ_TRIPLIM).map(g=>{const t=TZ_BY[g.type];
     return `<div class="tz-trip${g.code===TZ_TRIPSEL?' on':''}" data-trip="${rmEsc(g.code)}" style="--kc:${t.clr};--kb:${t.bg}">
@@ -13043,6 +13137,8 @@ function tatCode(c){
   if(TAT_NORM_OF!==TAT_PLAN){TAT_NORM={};for(const k in TAT_PLAN){const n=tatNk(k);if(!(n in TAT_NORM))TAT_NORM[n]=k;}TAT_NORM_OF=TAT_PLAN;}
   return TAT_NORM[tatNk(c)]||null;
 }
+let TZ_NOTRIP=0, TAT_BRSET=new Set(), TZ_ROWS_TAT=[], TZ_LANE='', TL_RANK='val', TL_LIM={tertiarylmlm:15,zonal:15};
+const tatTripKey=r=>r.MM_code||('bag:'+r.Manifest_code);
 const TAT_T={Z:{label:'Zonal',clr:'#D97706',bg:'#FFFBEB'},T:{label:'Tertiary',clr:'#7C3AED',bg:'#F5F3FF'}};
 
 /* full timestamp (ms) from a Date, an Excel serial, or text such as
@@ -13081,7 +13177,7 @@ async function tatLoadPlan(){
     const j=await r.json();
     if(j&&j.plan&&Object.keys(j.plan).length){TAT_PLAN=j.plan;
       TAT_SRC='Transportation Master Schedule uploaded by '+(j.byName||'admin')+' on '+tatFmtTs(Date.parse(j.uploaded));
-      if(TZ_VIEW==='tat')renderTZ(true);}
+      renderTZ();}
   }catch(e){}
 }
 /* read the two FTL tabs of the Transportation Master Schedule workbook */
@@ -13140,7 +13236,7 @@ function tatScope(){
 }
 function tatBuild(){
   const asOf=tatAsOf(), trips=new Map(), lanes=new Map(), noPlan=new Map();
-  for(const r of TZ_ROWS){
+  for(const r of TZ_ROWS_TAT){
     const code=tatCode(r['Lane Code']), p=code&&TAT_PLAN[code];
     if(!p){const lc=r['Lane Code'],o=noPlan.get(lc)||{code:lc,val:0,awb:0};o.val+=r.Product_value||0;o.awb++;noPlan.set(lc,o);continue;}
     const k=r.MM_code||('bag:'+r.Manifest_code);
@@ -13159,6 +13255,7 @@ function tatBuild(){
     if(t.over>0){t.status='br';L.br++;if(t.open)L.brOpen++;L.brVal+=t.val;L.brAwb+=t.awb;if(L.worst==null||t.over>L.worst)L.worst=t.over;}
     else{t.status='ok';L.ok++;}
   }
+  TAT_BRSET=new Set();for(const t of trips.values())if(t.status==='br')TAT_BRSET.add(t.k);
   return {asOf,lanes:[...lanes.values()],noPlan:[...noPlan.values()].sort((a,b)=>b.val-a.val)};
 }
 
@@ -13168,15 +13265,14 @@ function tatRender(){
   const all=B.lanes.filter(L=>!TAT_TYPE||L.type===TAT_TYPE);
   const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
   const nTrips=sum(all,L=>L.n), nBr=sum(all,L=>L.br), nLaneBr=all.filter(L=>L.br).length;
-  const brSet=new Set(); all.forEach(L=>L.trips.forEach(t=>{if(t.status==='br')brSet.add(t.k);}));
-  const tripKey=r=>r.MM_code||('bag:'+r.Manifest_code);
+  const brSet=TAT_BRSET, tripKey=tatTripKey;
   const inType=r=>{const c=tatCode(r['Lane Code']),p=c&&TAT_PLAN[c];return p&&(!TAT_TYPE||p[0]===TAT_TYPE);};
   const k=(lab,v,s,red,q)=>`<div class="tz-kpi${q?' tat-q':''}" style="--kc:${red?'#DC2626':'#4F46E5'}"${q||''}><div class="l">${lab}</div><div class="v"${red?' style="color:#DC2626"':''}>${v}</div><div class="s">${s}</div></div>`;
   $('#tatKpis').innerHTML=
     k('Lanes with pendency',fmtN(all.length),'lane codes found in the plan')+
     k('Lanes breaching TAT',fmtN(nLaneBr),all.length?Math.round(nLaneBr*100/all.length)+'% of these lanes':'—',nLaneBr>0)+
     k('Trips over TAT',fmtN(nBr)+' <small style="font-size:12px;color:var(--mut)">/ '+fmtN(nTrips)+'</small>','MM trips past the lane\'s Total TAT',nBr>0,
-      nBr?tzQ('Trips over TAT','every shipment on an MM trip that has run past its lane\'s Total TAT',r=>inType(r)&&brSet.has(tripKey(r)),'bag'):'')+
+      nBr?tzQ('Trips over TAT','every shipment on an MM trip that has run past its lane\'s Total TAT',r=>inType(r)&&brSet.has(tripKey(r)),'bag',TZ_ROWS_TAT):'')+
     k('Value on breached trips',fmtINR(sum(all,L=>L.brVal)),fmtN(sum(all,L=>L.brAwb))+' AWBs',sum(all,L=>L.brVal)>0);
   $('#tatSrc').textContent=TAT_SRC+' · '+fmtN(Object.keys(TAT_PLAN).length)+' lanes in plan · trips still open are timed to the data refresh, '+tatFmtTs(B.asOf)+'.';
 
@@ -13189,13 +13285,13 @@ function tatRender(){
     '<th class="num">Trips</th><th class="num">Within TAT</th><th class="num">Breached</th><th class="num">Breach %</th><th class="num">Worst overrun</th><th class="num">Value on breached</th><th class="num">Value pending</th></tr></thead>';
   const body=shown.map(L=>{const p=L.p,T=TAT_T[p[0]],tp=tatTouch(p);
     const pred=r=>tatCode(r['Lane Code'])===L.code&&brSet.has(tripKey(r));
-    return `<tr class="${L.br?'tat-red':''}${TAT_SEL===L.code?' tat-sel':''}" data-lane="${rmEsc(L.code)}">`+
+    return `<tr class="${L.br?'tat-red':''}${TZ_LANE&&tatCode(TZ_LANE)===L.code?' tat-sel':''}" data-lane="${rmEsc(L.code)}">`+
       `<td class="tat-lane" title="Show the planned legs and every trip">${rmEsc(L.code)}</td>`+
       `<td><span class="tz-chip" style="--kc:${T.clr};--kb:${T.bg}">${T.label}</span></td>`+
       `<td>${rmEsc(p[1])}${p[11]>1?` <small title="${p[11]} routes share this lane code; the longest TAT is used">+${p[11]-1}</small>`:''}</td>`+
       `<td class="num">${tp}</td><td class="num"><b>${tatH(p[4])}</b></td><td class="num">${tatH(p[5])} · ${tatH(p[6])}</td>`+
       `<td class="num">${fmtN(L.n)}</td><td class="num">${L.ok?fmtN(L.ok):'—'}</td>`+
-      (L.br?`<td class="num q tat-brn"${tzQ(L.code+' · trips over TAT','Plan TAT '+tatH(p[4])+' · '+L.br+' of '+L.n+' trips breached',pred,'bag')}>${fmtN(L.br)}${L.brOpen?` <small>(${L.brOpen} open)</small>`:''}</td>`:'<td class="num z0">0</td>')+
+      (L.br?`<td class="num q tat-brn"${tzQ(L.code+' · trips over TAT','Plan TAT '+tatH(p[4])+' · '+L.br+' of '+L.n+' trips breached',pred,'bag',TZ_ROWS_TAT)}>${fmtN(L.br)}${L.brOpen?` <small>(${L.brOpen} open)</small>`:''}</td>`:'<td class="num z0">0</td>')+
       `<td class="num">${L.n-L.noTime?Math.round(L.br*100/(L.n-L.noTime))+'%':'—'}</td>`+
       `<td class="num">${L.worst!=null?'+'+tatH(L.worst):'—'}</td>`+
       `<td class="num">${L.brVal?fmtINR(L.brVal):'—'}</td><td class="num">${fmtINR(L.val)}</td></tr>`;}).join('');
@@ -13216,32 +13312,89 @@ function tatRender(){
     np.slice(0,8).map(o=>`<span class="tat-np q"${tzQ(o.code+' · not in plan','this lane code has no row in the Zonal FTL / Tertiary FTL tabs',r=>r['Lane Code']===o.code,'bag')}>${rmEsc(o.code)}</span>`).join(', ')+
     (np.length>8?` and ${np.length-8} more (in the CSV).`:'.'):'';
   TZ_EXPORT.tatNoPlan=np.map(o=>({'Lane Code':o.code,'Value pending':Math.round(o.val),AWBs:o.awb}));
-  tatRenderDetail();
 }
 function tatTouch(p){const legs=p[10]||[];const round=legs.length>1&&legs[legs.length-1][1]===legs[0][0];return Math.max(1,legs.length-(round?1:0));}
-function tatRenderDetail(){
-  const box=$('#tatDetail');
-  const L=TAT_SEL&&TAT_LAST&&TAT_LAST.lanes.find(x=>x.code===TAT_SEL);
-  const p=TAT_SEL&&TAT_PLAN[TAT_SEL];
-  if(!p){box.style.display='none';return;}
-  box.style.display='';
-  const T=TAT_T[p[0]];
-  const legs=(p[10]||[]).map((g,i)=>`<tr><td>${i+1}</td><td>${rmEsc(g[0])} → ${rmEsc(g[1])}</td><td class="num">${rmEsc(g[2])}</td><td class="num">${tatH(g[3])}</td><td class="num">${tatH(g[4])}</td></tr>`).join('');
-  const trips=(L?L.trips:[]).slice().sort((a,b)=>(b.over??-1e9)-(a.over??-1e9)).map(t=>
-    `<tr class="${t.status==='br'?'tat-red':''}"><td>${rmEsc(t.k)}</td><td>${rmEsc(t.veh||'—')}</td><td>${rmEsc(t.o)} → ${rmEsc(t.d)}</td>`+
+/* ===== v178: top lanes + lane detail ===== */
+function tlPick(lc,scroll){
+  TZ_LANE=(lc||'').trim(); TZ_TRIPSEL=null; renderTZ(true);
+  if(TZ_LANE)setTimeout(()=>$('#tlLane').scrollIntoView({behavior:'smooth',block:'start'}),30);
+}
+function tlAgg(){
+  const m=new Map();
+  for(const r of TZ_ROWS){const t=tzType(r),lc=r['Lane Code']||'Unknown',key=t+'|'+lc;
+    let o=m.get(key);if(!o){o={t,lc,a:tzAcc()};m.set(key,o);}tzAdd(o.a,r);}
+  const lanes=new Map((TAT_LAST?TAT_LAST.lanes:[]).map(L=>[L.code,L]));
+  for(const o of m.values()){o.pc=tatCode(o.lc);o.L=o.pc?lanes.get(o.pc)||null:null;}
+  return [...m.values()];
+}
+function tlRender(){
+  const all=tlAgg();
+  const key=o=>TL_RANK==='br'?(o.L?o.L.br:0):TL_RANK==='brv'?(o.L?o.L.brVal:0):TL_RANK==='age'?o.a.age:o.a.val;
+  TZ_EXPORT.tl={};
+  const selK=TZ_LANE?tatNk(TZ_LANE):'';
+  TZ_TYPES.forEach(t=>{
+    const rows=all.filter(o=>o.t===t.k).sort((a,b)=>key(b)-key(a)||b.a.val-a.a.val);
+    const tot=rows.reduce((s,o)=>s+o.a.val,0);
+    const head='<thead><tr><th>#</th><th>Lane code</th><th class="num">Value pending</th><th class="num">Bags</th><th class="num">AWBs</th><th class="num">Max age</th><th class="num">Plan TAT</th><th class="num" title="breached MM trips / all MM trips">Breached / trips</th><th class="num">₹ Breached</th></tr></thead>';
+    const body=rows.slice(0,TL_LIM[t.k]).map((o,i)=>{const L=o.L,base=r=>tzType(r)===t.k&&r['Lane Code']===o.lc;
+      const tat=o.pc?tatH(TAT_PLAN[o.pc][4]):'<span title="This lane code is not in the transport plan" style="color:#94A3B8">no plan</span>';
+      return `<tr class="${L&&L.br?'tat-red':''}${selK&&tatNk(o.lc)===selK?' tat-sel':''}" data-tl="${rmEsc(o.lc)}"><td>${i+1}</td><td class="tat-lane" title="Open this lane below">${rmEsc(o.lc)}</td>`+
+        tzCell(o.a.val,fmtINR(o.a.val),o.lc+' · value pending','',base)+
+        tzCell(o.a.bags.size,fmtN(o.a.bags.size),o.lc+' · bags','',base,'bag')+tzCell(o.a.awb,fmtN(o.a.awb),o.lc+' · AWBs','',base)+
+        `<td class="num">${fmtN(o.a.age)}d</td><td class="num">${tat}</td>`+
+        (L&&L.br?`<td class="num q tat-brn"${tzQ(o.lc+' · trips over TAT','Plan TAT '+tatH(L.p[4])+' · '+L.br+' of '+L.n+' trips breached',
+            r=>tatCode(r['Lane Code'])===L.code&&TAT_BRSET.has(tatTripKey(r)),'bag',TZ_ROWS_TAT)}>${fmtN(L.br)} <small style="color:var(--mut);font-weight:600">/ ${fmtN(L.n)}</small></td>`:`<td class="num z0">${L?'0 / '+fmtN(L.n):'—'}</td>`)+
+        `<td class="num">${L&&L.brVal?fmtINR(L.brVal):'—'}</td></tr>`;}).join('');
+    $('#tlTbl_'+t.k).innerHTML=head+'<tbody>'+(body||'<tr><td colspan="9" class="tz-empty" style="padding:16px">No pending lanes in this selection.</td></tr>')+'</tbody>';
+    const nb=rows.filter(o=>o.L&&o.L.br).length;
+    $('#tlCnt_'+t.k).innerHTML=`${fmtN(rows.length)} lanes · ${fmtINR(tot)} pending · <b style="color:#DC2626">${fmtN(nb)} breaching TAT</b>`;
+    $('#tlMore_'+t.k).style.display=rows.length>TL_LIM[t.k]?'':'none';
+    TZ_EXPORT.tl[t.k]=rows.map((o,i)=>({Rank:i+1,'Lane Code':o.lc,'Value pending':Math.round(o.a.val),Bags:o.a.bags.size,AWBs:o.a.awb,'Max ageing (d)':o.a.age,
+      'Plan TAT (h)':o.pc?+TAT_PLAN[o.pc][4].toFixed(2):'not in plan',Trips:o.L?o.L.n:'',Breached:o.L?o.L.br:'','Value breached':o.L?Math.round(o.L.brVal):''}));
+  });
+  const set=new Set(all.map(o=>o.lc));Object.keys(TAT_PLAN).forEach(k=>set.add(k));
+  const dl=$('#tlLaneList');if(dl.dataset.n!==String(set.size)){dl.innerHTML=[...set].sort().map(v=>`<option value="${rmEsc(v)}"></option>`).join('');dl.dataset.n=String(set.size);}
+}
+function tlLaneRender(){
+  const box=$('#tlLaneBody'), lc=TZ_LANE, inp=$('#tlLaneIn');
+  if(document.activeElement!==inp)inp.value=lc;
+  if(!lc){box.innerHTML='<div class="tz-empty" style="padding:18px">Click a lane in the top lanes above, or type / paste a lane code, to see its stops, plan and trips here.</div>';return;}
+  const nk=tatNk(lc), pc=tatCode(lc), p=pc&&TAT_PLAN[pc], L=pc&&TAT_LAST?TAT_LAST.lanes.find(x=>x.code===pc):null;
+  const base=r=>tatNk(r['Lane Code'])===nk;
+  const rows=TZ_ROWS_TAT.filter(base), a=tzAcc(); rows.forEach(r=>tzAdd(a,r));
+  const tcodes=new Set(rows.map(r=>r.trip_code).filter(Boolean));
+  const T=p?TAT_T[p[0]]:null;
+  const tile=(l,v,s,red,q)=>`<div class="${red?'red':''}"${q||''}><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||''}</div></div>`;
+  let h=`<div style="margin-top:6px"><b style="font-size:15px;color:var(--ink)">${rmEsc(pc||lc)}</b> `+
+    (T?`<span class="tz-chip" style="--kc:${T.clr};--kb:${T.bg}">${T.label}</span> <span class="sub" style="font-size:12px;color:var(--mut)">${rmEsc(p[1])} · from ${rmEsc(p[2])} at ${rmEsc(p[3])} · ${rmEsc(p[8]||'—')} · ${rmEsc(p[9]||'—')}${p[7]!=null?' · '+fmtN(p[7])+' km':''}${p[11]>1?' · '+p[11]+' routes share this code (longest TAT used)':''}</span>`:
+      '<span class="tz-chip" style="--kc:#64748B;--kb:#F1F5F9">not in transport plan</span>')+'</div>';
+  if(p){const legs=p[10]||[], stops=[legs[0]?legs[0][0]:p[2]].concat(legs.map(g=>g[1]));
+    h+='<div class="tl-stops">'+stops.map((x,i)=>`${i?'<span class="tl-arr">→</span>':''}<span class="tl-stop${i===0||i===stops.length-1&&x===stops[0]?' o':''}">${rmEsc(x)}</span>`).join('')+
+      `<span class="sub" style="font-size:11.5px;color:var(--mut);margin-left:6px">${tatTouch(p)} touchpoints</span></div>`;}
+  const brPred=L?r=>base(r)&&TAT_BRSET.has(tatTripKey(r)):null;
+  h+='<div class="tl-k">'+
+    tile('Plan TAT',p?tatH(p[4]):'—',p?'run '+tatH(p[5])+' · hold '+tatH(p[6]):'no plan for this code')+
+    tile('MM trips',L?fmtN(L.n):fmtN(new Set(rows.map(tatTripKey)).size),fmtN(tcodes.size)+' trip codes · '+fmtN(a.veh.size)+' vehicles')+
+    tile('Within TAT',L?fmtN(L.ok):'—',L&&L.n?Math.round(L.ok*100/L.n)+'% of trips':'')+
+    tile('Breached',L?fmtN(L.br):'—',L&&L.br?fmtN(L.brOpen)+' still open · worst +'+tatH(L.worst):'',L&&L.br,L&&L.br?tzQ(lc+' · trips over TAT','Plan TAT '+tatH(p[4]),brPred,'bag',TZ_ROWS_TAT):'')+
+    tile('Value breached',L&&L.brVal?fmtINR(L.brVal):'—',L&&L.brAwb?fmtN(L.brAwb)+' AWBs':'',L&&L.brVal>0,L&&L.br?tzQ(lc+' · shipments on breached trips','',brPred,'awb',TZ_ROWS_TAT):'')+
+    tile('Value pending',fmtINR(a.val),fmtN(a.bags.size)+' bags · '+fmtN(a.awb)+' AWBs · '+fmtN(a.age)+'d max',false,a.awb?tzQ(lc+' · all pending','',base,'bag',TZ_ROWS_TAT):'')+
+    '</div>';
+  /* trip code for each MM, so a trip row can open the route map */
+  const mm2trip=new Map();rows.forEach(r=>{if(r.trip_code&&!mm2trip.has(tatTripKey(r)))mm2trip.set(tatTripKey(r),r.trip_code);});
+  const legs=p?(p[10]||[]).map((g,i)=>`<tr><td>${i+1}</td><td>${rmEsc(g[0])} → ${rmEsc(g[1])}</td><td class="num">${rmEsc(g[2])}</td><td class="num">${tatH(g[3])}</td><td class="num">${tatH(g[4])}</td></tr>`).join(''):'';
+  const trips=(L?L.trips:[]).slice().sort((x,y)=>(y.over??-1e9)-(x.over??-1e9)).map(t=>{const tc=mm2trip.get(t.k)||'';
+    return `<tr class="${t.status==='br'?'tat-red':''}" data-trip="${rmEsc(tc)}" title="${tc?'Show trip '+rmEsc(tc)+' on the route map':'No trip code on this MM'}"><td>${rmEsc(t.k)}${tc?'<br><small>'+rmEsc(tc)+'</small>':''}</td><td>${rmEsc(t.veh||'—')}</td><td>${rmEsc(t.o)} → ${rmEsc(t.d)}</td>`+
     `<td class="num">${tatFmtTs(t.st)}</td><td class="num">${t.open?'<i>still open</i>':tatFmtTs(t.rc)}</td>`+
     `<td class="num">${tatH(t.el)}</td><td class="num"><b>${t.status==='br'?'+'+tatH(t.over):t.status==='ok'?'within':'no start time'}</b></td>`+
-    `<td class="num">${fmtINR(t.val)}</td><td class="num">${fmtN(t.awb)}</td></tr>`).join('');
-  box.innerHTML=`<div class="card-head"><div><h3>${rmEsc(TAT_SEL)} <span class="tz-chip" style="--kc:${T.clr};--kb:${T.bg}">${T.label}</span></h3>
-    <span class="sub">${rmEsc(p[1])} · from ${rmEsc(p[2])} at ${rmEsc(p[3])} · ${rmEsc(p[8]||'—')} · ${rmEsc(p[9]||'—')} · ${p[7]!=null?fmtN(p[7])+' km':''}
-    · Total TAT <b>${tatH(p[4])}</b> = running ${tatH(p[5])} + holding ${tatH(p[6])}</span></div>
-    <div class="card-tools"><button class="tz-btn" id="tatDetX">Close</button></div></div>
-    <div class="tat-det">
-      <div><div class="tat-h">Planned legs</div><div class="tz-wrap" style="max-height:360px"><table class="tz-tbl"><thead><tr><th>#</th><th>Leg</th><th class="num">STD</th><th class="num">Transit</th><th class="num">Halt</th></tr></thead><tbody>${legs}</tbody></table></div></div>
-      <div><div class="tat-h">Trips with pending shipments (worst first)</div><div class="tz-wrap" style="max-height:360px"><table class="tz-tbl"><thead><tr><th>MM code</th><th>Vehicle</th><th>MM leg</th><th class="num">In transit</th><th class="num">Received</th><th class="num">Elapsed</th><th class="num">vs TAT</th><th class="num">Value</th><th class="num">AWBs</th></tr></thead><tbody>${trips||'<tr><td colspan="9" class="tz-empty">No pending trips.</td></tr>'}</tbody></table></div></div>
+    `<td class="num">${fmtINR(t.val)}</td><td class="num">${fmtN(t.awb)}</td></tr>`;}).join('');
+  h+=`<div class="tat-det" style="margin-top:6px">
+      <div><div class="tat-h">Planned legs</div><div class="tz-wrap" style="max-height:380px"><table class="tz-tbl"><thead><tr><th>#</th><th>Leg</th><th class="num">STD</th><th class="num">Transit</th><th class="num">Halt</th></tr></thead><tbody>${legs||'<tr><td colspan="5" class="tz-empty">This lane code is not in the Zonal FTL / Tertiary FTL tabs.</td></tr>'}</tbody></table></div></div>
+      <div><div class="tat-h">Trips with pending shipments · worst first · click a row for its route map</div><div class="tz-wrap" style="max-height:380px"><table class="tz-tbl"><thead><tr><th>MM code</th><th>Vehicle</th><th>MM leg</th><th class="num">In transit</th><th class="num">Received</th><th class="num">Elapsed</th><th class="num">vs TAT</th><th class="num">Value</th><th class="num">AWBs</th></tr></thead><tbody>${trips||'<tr><td colspan="9" class="tz-empty">'+(p?'No pending trips on this lane in the current selection.':'Trips can only be checked against TAT for lanes in the plan.')+'</td></tr>'}</tbody></table></div></div>
     </div>`;
-  $('#tatDetX').onclick=()=>{TAT_SEL=null;tatRender();};
+  box.innerHTML=h;
 }
+
 function tatWire(){
   const seg=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
     $$(id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b);});
@@ -13250,9 +13403,22 @@ function tatWire(){
   let qt=null;$('#tatQ').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{TAT_Q=e.target.value.trim().toLowerCase();TAT_LIM=100;renderTZ(true);},180);};
   $('#tatMore').onclick=()=>{TAT_LIM+=100;renderTZ(true);};
   $('#tatTbl').addEventListener('click',e=>{if(e.target.closest('[data-tzq]'))return;
-    const tr=e.target.closest('tr[data-lane]');if(!tr)return;
-    TAT_SEL=TAT_SEL===tr.dataset.lane?null:tr.dataset.lane;renderTZ(true);
-    if(TAT_SEL)setTimeout(()=>$('#tatDetail').scrollIntoView({behavior:'smooth',block:'start'}),30);});
+    const tr=e.target.closest('tr[data-lane]');if(!tr)return;tlPick(tr.dataset.lane);});
+  /* v178 top lanes + lane detail */
+  seg('#tlRank',b=>{TL_RANK=b.dataset.r;TL_LIM={tertiarylmlm:15,zonal:15};tlRender();});
+  TZ_TYPES.forEach(t=>{
+    $('#tlTbl_'+t.k).addEventListener('click',e=>{if(e.target.closest('[data-tzq]'))return;const tr=e.target.closest('tr[data-tl]');if(tr)tlPick(tr.dataset.tl);});
+    $('#tlMore_'+t.k).onclick=()=>{TL_LIM[t.k]+=15;tlRender();};
+    $('#tlCsv_'+t.k).onclick=()=>lvExport((TZ_EXPORT.tl||{})[t.k],'csv',t.label.replace(/\s+/g,'_')+'_top_lanes','lanes');
+  });
+  $('#tlLaneGo').onclick=()=>tlPick($('#tlLaneIn').value.trim(),true);
+  $('#tlLaneIn').addEventListener('keydown',e=>{if(e.key==='Enter')tlPick(e.target.value.trim(),true);});
+  $('#tlLaneIn').addEventListener('change',e=>tlPick(e.target.value.trim(),true));
+  $('#tlLaneX').onclick=()=>{TZ_LANE='';TZ_TRIPSEL=null;renderTZ(true);};
+  $('#tlLaneBody').addEventListener('click',e=>{if(e.target.closest('[data-tzq]'))return;const tr=e.target.closest('tr[data-trip]');if(!tr||!tr.dataset.trip)return;
+    TZ_TRIPSEL=tr.dataset.trip;TZ_TRIPQ='';$('#tzTripQ').value='';TZ_TRIPDAY='';tzRenderTripList();
+    $$('#tzTripList .tz-trip').forEach(x=>x.classList.toggle('on',x.dataset.trip===TZ_TRIPSEL));tzRenderMap();
+    $('#tzMapCard').scrollIntoView({behavior:'smooth',block:'start'});});
   $('#tatCsv').onclick=()=>lvExport(TZ_EXPORT.tat,'csv','TAT_breach_by_lane','lanes');
   $('#tatTripCsv').onclick=()=>lvExport(TZ_EXPORT.tatTrips,'csv','TAT_trips','trips');
   $('#tatNoPlanCsv').onclick=()=>lvExport(TZ_EXPORT.tatNoPlan,'csv','lanes_not_in_TAT_plan','lanes');
@@ -13261,7 +13427,7 @@ function tatWire(){
 }
 
 function tzOpen(q){
-  const rows=TZ_ROWS.filter(q.pred);
+  const rows=(q.src||TZ_ROWS).filter(q.pred);
   TZ_DLG={rows,lvl:q.lvl==='bag'||q.lvl==='lane'?q.lvl:'awb',q:'',page:1,out:[],cols:[],title:q.title};
   $('#tzDlgTitle').textContent=q.title;
   const a=tzAcc();rows.forEach(r=>tzAdd(a,r));
